@@ -197,6 +197,57 @@ PROJECT_INTROS = {
 ''',
 }
 
+# ---- 事例ページの新しい形（2026-12-19 裕貴がOKした案。まず北鎌倉だけ）----
+# どれも「書いてある事例だけ」新しい形になる。書いていない事例は今までどおり。
+
+# 見出しの下の1行の概要（項目名, 中身）
+PROJECT_FACTS = {
+ 'kitakamakura': [('用途', '住宅（スタジオ・仕事部屋の別棟）'), ('担当', '設計・施工'),
+                  ('所在地', '神奈川県'), ('竣工', '2025年7月')],
+}
+
+# 写真を本文の段落の間に入れる並べ方。写真はファイル名の頭の番号（'05' → 05__xxx.jpg）。
+#   ('hero', '05')        見出しの上の大きな写真
+#   ('text', [0, 1])      本文の段落（0始まり）。ここで使わなかった段落はクレジットとして末尾に出る
+#   ('one', '13')         1枚
+#   ('pair', '06', '04')  2枚並び（スマホでは縦に並ぶ）
+# ここに書かない写真は出ない。
+PHOTO_LAYOUT = {
+ 'kitakamakura': [
+  ('hero', '05'),
+  ('text', [0, 1]),
+  ('pair', '06', '04'),
+  ('text', [2]),
+  ('one', '13'),
+  ('pair', '12', '01'),
+  ('one', '14'),
+  ('pair', '15', '16'),
+ ],
+}
+
+# 「使った素材」の欄。写真はこの建物の竣工写真から切り抜いたものだけ（メーカーやネットの画像は使わない）。
+#   photo: 元の写真の番号（押すとその写真へ飛ぶ）
+#   crop:  切り抜く範囲（元写真の幅・高さに対する割合 左, 上, 右, 下）
+# ⚠️ 素材名は裕貴の確認待ち・撮影者（ADACHI STUDIO）への切り抜きの了解待ち。
+#    SHOW_MATERIALS が False の間は、欄も切り抜き画像も書き出さない（公開リポジトリに載せないため）。
+#    プレビューで出すとき: ADP_SHOW_MATERIALS=1 python3 build.py
+SHOW_MATERIALS = os.environ.get('ADP_SHOW_MATERIALS') == '1'
+MATERIALS_LEAD = '写真は、この建物の竣工写真から切り抜いたもの。光の当たり方で色の見え方は変わります。'
+MATERIALS = {
+ 'kitakamakura': [
+  {'part': '床（住まい）', 'name': '屋久島地杉フロア 節あり', 'finish': 'オイル塗装', 'photo': '14', 'crop': (0.7188, 0.7310, 0.9813, 0.9934)},
+  {'part': '天井', 'name': '杉Jパネル t36', 'finish': '垂木を見せた木の天井', 'photo': '13', 'crop': (0.5500, 0.0188, 0.8500, 0.3189)},
+  {'part': '床（スタジオ）', 'name': '土間コンクリート', 'finish': '金ゴテ仕上げ', 'photo': '13', 'crop': (0.3500, 0.6942, 0.6500, 0.9944)},
+  {'part': '外壁', 'name': '杉板の鎧張り', 'finish': 'オイル塗装', 'photo': '04', 'crop': (0.3875, 0.5623, 0.6125, 0.7873)},
+  {'part': 'キッチンの壁', 'name': 'タイル', 'finish': '', 'photo': '16', 'crop': (0.8375, 0.4124, 0.9938, 0.5689)},
+ ],
+}
+
+# 末尾の「関連する事例」（見出し, [slug, ...]）。書いていない事例は出さない
+RELATED = {
+ 'kitakamakura': ('ほかの住まいの仕事', ['renovation-of-new-wild', 'tani-house']),
+}
+
 # 事例ページへの追記ブロック（施主の声・掲載記事など。本文と写真の間に入る）
 PROJECT_EXTRAS = {
  'renovation-of-new-wild': '''<aside class="press">
@@ -379,20 +430,130 @@ if _home_files:
 portrait_wide, portrait_sq = build_portrait()
 
 # --- プロジェクトページ ---
+def image_srcdir(old_key, new_key):
+    """copy_images と同じ順で、元の写真のフォルダを返す"""
+    for d in (os.path.join(BASE, 'assets_src', 'work', new_key),
+              os.path.join(MIG, 'images_web', old_key),
+              os.path.join(MIG, 'images', old_key)):
+        if os.path.isdir(d):
+            return d
+    return None
+
+def photo_file(files, num):
+    """写真の番号（'05'）から、ファイル名（05__ADA6827.jpg）を引く"""
+    for f in files:
+        if f.startswith(num + '__') or f.startswith(num + '_') or f.split('.')[0] == num:
+            return f
+    raise KeyError(f'写真 {num} が見つからない: {files}')
+
+def photo_id(num):
+    return f'photo-{num}'
+
+def build_materials(slug, old_key, files):
+    """MATERIALS[slug] から素材の欄をつくる。切り抜きはギャラリーと別のフォルダへ書き出す"""
+    if not SHOW_MATERIALS or slug not in MATERIALS:
+        return ''
+    from PIL import Image, ImageOps
+    srcdir = image_srcdir(old_key, slug)
+    dstdir = os.path.join(SITE, 'assets', 'img', 'materials', slug)
+    os.makedirs(dstdir, exist_ok=True)
+    items = []
+    for i, m in enumerate(MATERIALS[slug], 1):
+        src = photo_file(files, m['photo'])
+        im = ImageOps.exif_transpose(Image.open(os.path.join(srcdir, src))).convert('RGB')
+        w, h = im.size
+        l, t, r, b = m['crop']
+        crop = im.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
+        name = f'{i:02d}.jpg'
+        crop.save(os.path.join(dstdir, name), 'JPEG', quality=85, optimize=True)
+        alt = f"{m['part']} {m['name']}"
+        items.append(
+            f'<a href="#{photo_id(m["photo"])}"><img src="../assets/img/materials/{slug}/{name}" alt="{html.escape(alt)}" loading="lazy">'
+            f'<span class="part">{html.escape(m["part"])}</span><span class="name">{html.escape(m["name"])}</span>'
+            + (f'<span class="finish">{html.escape(m["finish"])}</span>' if m.get('finish') else '')
+            + '</a>')
+    return f'''<section class="materials">
+<h2>使った素材</h2>
+<p class="materials-lead">{html.escape(MATERIALS_LEAD)}</p>
+<div class="swatches">{''.join(items)}</div>
+</section>'''
+
+# 関連する事例のサムネイル用に、先に全事例の写真をそろえる
+_files_by_slug = {slug: copy_images(old_key, slug) for old_key, (slug, _t, _c) in PROJECTS.items()}
+_info_by_slug = {slug: (t, c) for _o, (slug, t, c) in PROJECTS.items()}
+
+def build_related(slug):
+    if slug not in RELATED:
+        return ''
+    heading, slugs = RELATED[slug]
+    cards = []
+    for s in slugs:
+        t, c = _info_by_slug[s]
+        fs = _files_by_slug[s]
+        thumb = THUMBNAILS.get(s) or (fs[0] if fs else '')
+        cards.append(f'<a class="card" href="{s}.html"><img src="../assets/img/{s}/{thumb}" alt="{html.escape(t)}" loading="lazy">'
+                     f'<span>{html.escape(t)}</span><span class="cat-label">{CAT_LABELS[c]}</span></a>')
+    return f'''<section class="related">
+<h2>{html.escape(heading)}</h2>
+<div class="related-grid">{''.join(cards)}</div>
+</section>'''
+
+def build_facts(slug):
+    if slug not in PROJECT_FACTS:
+        return ''
+    spans = ''.join(f'<span><em>{html.escape(k)}</em>{html.escape(v)}</span>' for k, v in PROJECT_FACTS[slug])
+    return f'<p class="facts">{spans}</p>'
+
 work_cards = []
 for old_key, (slug, title, cat) in PROJECTS.items():
-    files = copy_images(old_key, slug)
+    files = _files_by_slug[slug]
     texts = [NEW_TEXTS[slug]] if slug in NEW_TEXTS else content.get(old_key, {}).get('texts', [])
-    gallery = '\n'.join(
-        f'<figure><img src="../assets/img/{slug}/{f}" alt="{html.escape(title)}" loading="lazy"></figure>'
-        for f in files)
-    body = f'''<article class="project">
+    paras_html = paragraphs(texts, skip_exact={title}, skip_prefixes=OLD_TITLE_LINES.get(slug, ()))
+    subtitle = f'<p class="subtitle">{html.escape(SUBTITLES[slug])}</p>' if slug in SUBTITLES else ''
+    if slug in PHOTO_LAYOUT:
+        # 新しい形：写真を本文の段落の間に入れる
+        paras = paras_html.split('\n') if paras_html else []
+        used, hero, flow = set(), '', []
+        def fig(num):
+            f = photo_file(files, num)
+            return f'<figure id="{photo_id(num)}"><img src="../assets/img/{slug}/{f}" alt="{html.escape(title)}" loading="lazy"></figure>'
+        for item in PHOTO_LAYOUT[slug]:
+            kind = item[0]
+            if kind == 'hero':
+                f = photo_file(files, item[1])
+                hero = f'<figure id="{photo_id(item[1])}" class="project-hero"><img src="../assets/img/{slug}/{f}" alt="{html.escape(title)}"></figure>'
+            elif kind == 'text':
+                used.update(item[1])
+                flow.append('<div class="project-text">' + ''.join(paras[i] for i in item[1]) + '</div>')
+            elif kind == 'one':
+                flow.append(f'<div class="photo-one">{fig(item[1])}</div>')
+            elif kind == 'pair':
+                flow.append(f'<div class="photo-pair">{fig(item[1])}{fig(item[2])}</div>')
+        credits = ''.join(p for i, p in enumerate(paras) if i not in used)
+        body = f'''<article class="project project-story">
+{hero}
 <h1>{html.escape(title)}</h1>
-{f'<p class="subtitle">{html.escape(SUBTITLES[slug])}</p>' if slug in SUBTITLES else ''}
-<div class="project-text">{PROJECT_INTROS.get(slug, "")}{paragraphs(texts, skip_exact={title}, skip_prefixes=OLD_TITLE_LINES.get(slug, ()))}</div>
+{subtitle}
+{build_facts(slug)}
+{PROJECT_INTROS.get(slug, "")}
+{chr(10).join(flow)}
+{build_materials(slug, old_key, files)}
+<div class="project-text credits">{credits}</div>
+{PROJECT_EXTRAS.get(slug, '')}
+{build_related(slug)}
+<p class="backlink"><a href="index.html">← Work一覧へ戻る</a></p>
+</article>'''
+    else:
+        gallery = '\n'.join(
+            f'<figure><img src="../assets/img/{slug}/{f}" alt="{html.escape(title)}" loading="lazy"></figure>'
+            for f in files)
+        body = f'''<article class="project">
+<h1>{html.escape(title)}</h1>
+{subtitle}
+{build_facts(slug) + chr(10) if slug in PROJECT_FACTS else ''}<div class="project-text">{PROJECT_INTROS.get(slug, "")}{paras_html}</div>
 {PROJECT_EXTRAS.get(slug, '')}
 <div class="gallery">{gallery}</div>
-<p class="backlink"><a href="index.html">← Work一覧へ戻る</a></p>
+{build_related(slug) + chr(10) if slug in RELATED else ''}<p class="backlink"><a href="index.html">← Work一覧へ戻る</a></p>
 </article>'''
     thumb = THUMBNAILS.get(slug) or (files[0] if files else '')
     og = f'/assets/img/{slug}/{thumb}' if thumb else None
@@ -479,8 +640,29 @@ with open(os.path.join(SITE, 'index.html'), 'w') as f_:
 
 # --- About ---
 # 役割分担: About=経歴・事務所概要・掲載メディアのみ。哲学文はトップに一本化（2026-07-07決定）
-about_body = f'''<h1>About</h1>
+# 見た目は落ち着いた形を保つ（英語の小見出し＋日本語・細い線・余白・写真はモノクロ）。
+# くだけた欄（カード・写真の並び・呼びかけ）は足さない（2026-12-19 裕貴）
+# 掲載のリンクはWebで確かめられたものだけ（2026-12-19 確認）。TECTURE MAGは事例の掲載ページが見つからずリンク無し
+PUBLICATIONS = [
+ ('商店建築', ''),
+ ('カフェの設計学（学芸出版社）', ''),
+ ('XXI（トルコ）', ''),
+ ('TOKOSIE', ''),
+ ('TECTURE MAG', ''),
+ ('architecturephoto.net', 'https://architecturephoto.net/tag/%E5%9D%82%E7%94%B0%E8%A3%95%E8%B2%B4/'),
+]
+_pub_items = ''.join(
+    f'<li><a href="{u}" target="_blank" rel="noopener">{html.escape(n)}<span>掲載ページ →</span></a></li>' if u
+    else f'<li>{html.escape(n)}</li>'
+    for n, u in PUBLICATIONS)
+_portrait_img = f'<img src="{portrait_wide}" alt="代表 坂田裕貴" loading="lazy">' if portrait_wide else ''
+about_body = f'''<div class="about">
+<h1>About</h1>
 <p class="position">a.d.pは、建築と内装の設計・監理を行う一級建築士事務所です。</p>
+<section class="about-sec">
+<h2 class="about-label">PROFILE<span>代表</span></h2>
+<div class="about-profile{' has-portrait' if _portrait_img else ''}">
+{_portrait_img}
 <div class="profile">
 <p class="profile-name">坂田 裕貴<span>Yuki Sakata</span></p>
 <p class="profile-title">建築家／一級建築士</p>
@@ -493,24 +675,33 @@ about_body = f'''<h1>About</h1>
 <li><span>2022</span>株式会社 a.d.p 設立</li>
 </ul>
 </div>
-{f'<figure class="portrait"><img src="{portrait_wide}" alt="代表 坂田裕貴" loading="lazy"><figcaption>代表　坂田 裕貴</figcaption></figure>' if portrait_wide else ''}
-<h2>メンバー</h2>
+</div>
+</section>
+<section class="about-sec">
+<h2 class="about-label">MEMBERS<span>メンバー</span></h2>
 <ul class="members">
 <li>高橋 万里江</li>
 <li>安部 くる実</li>
 <li>近森 麦人</li>
 </ul>
-<h2>事務所概要</h2>
+</section>
+<section class="about-sec">
+<h2 class="about-label">OFFICE<span>事務所概要</span></h2>
 <table class="office">
 <tr><th>名称</th><td>一級建築士事務所 a.d.p（アデペ）／ 株式会社a.d.p</td></tr>
 <tr><th>代表</th><td>坂田 裕貴（一級建築士 大臣登録第372820号）</td></tr>
+<tr><th>業務</th><td>建築・内装の設計・監理（全国）<br>首都圏では小規模な施工も</td></tr>
 <tr><th>所在地</th><td>TOKYO OFFICE：東京都目黒区青葉台3-18-10 401</td></tr>
 <tr><th>登録</th><td>一級建築士事務所 神奈川県知事登録 第18366号</td></tr>
 <tr><th>建設業許可</th><td>神奈川県知事許可（般-6）第92224号</td></tr>
 <tr><th>設立</th><td>2022年1月</td></tr>
 </table>
-<h2>掲載メディア</h2>
-<p class="media-list">商店建築　／　カフェの設計学（学芸出版社）　／　XXI（トルコ）　／　TOKOSIE　／　TECTURE MAG　／　architecturephoto.net</p>'''
+</section>
+<section class="about-sec">
+<h2 class="about-label">PUBLICATIONS<span>掲載</span></h2>
+<ul class="publications">{_pub_items}</ul>
+</section>
+</div>'''
 with open(os.path.join(SITE, 'about.html'), 'w') as f_:
     f_.write(page('About | a.d.p', about_body, path='about.html'))
 

@@ -214,3 +214,78 @@ aside.press p:last-child { margin-bottom: 0; }
 .filter-btn { border: 1px solid var(--line); background: none; padding: 7px 20px; font-size: 13px; cursor: pointer; letter-spacing: .08em; color: var(--gray); font-family: inherit; }
 .filter-btn:hover { border-color: var(--black); color: var(--black); }
 .filter-btn.active { background: var(--black); color: #fff; border-color: var(--black); }
+
+/* ---- 事例ページの新しい形（PHOTO_LAYOUT のある事例だけ。2026-12-19）---- */
+.project-story .project-hero { margin: 32px 0 0; }
+.project-story .project-hero img { width: 100%; }
+.project-story h1 { margin: 40px 0 6px; font-size: 28px; letter-spacing: .04em; }
+.project-story .subtitle { margin: 0 0 20px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 13px; color: #444; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin: 0 0 32px; }
+.facts em { font-style: normal; color: #999; margin-right: 8px; }
+.project-story .project-text { margin-bottom: 0; }
+.project-story .project-text + .project-text { margin-top: 0; }
+.photo-one, .photo-pair { margin: 32px 0; }
+.photo-one figure, .photo-pair figure { margin: 0; }
+.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.photo-one + .photo-pair, .photo-pair + .photo-one, .photo-one + .photo-one, .photo-pair + .photo-pair { margin-top: 16px; }
+.photo-one + .project-text, .photo-pair + .project-text { margin-top: 8px; }
+figure[id] { scroll-margin-top: 24px; }
+.project-story .credits { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+.project-story .credits p { font-size: 13px; color: #555; margin-bottom: .2em; }
+
+/* 使った素材 */
+.materials { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 28px; }
+.materials h2 { font-size: 15px; letter-spacing: .12em; margin: 0 0 4px; }
+.materials-lead { font-size: 13px; color: #777; margin-bottom: 20px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px 16px; }
+.swatches a { display: block; }
+.swatches img { width: 100%; aspect-ratio: 3/2; object-fit: cover; transition: opacity .2s; }
+.swatches a:hover img { opacity: .8; }
+.swatches span { display: block; }
+.swatches .part { font-size: 11px; color: #999; letter-spacing: .12em; margin-top: 8px; }
+.swatches .name { font-size: 14px; line-height: 1.6; }
+.swatches .finish { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+/* 関連する事例 */
+.related { margin-top: 48px; }
+.related h2 { font-size: 13px; letter-spacing: .14em; color: var(--gray); font-weight: 500; margin: 0 0 14px; }
+.related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.related-grid .card { display: block; min-width: 0; }
+.related-grid .card img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+.related-grid .card .cat-label { margin-top: 2px; }
+
+@media (max-width: 640px) {
+  .project-story .project-hero { margin-top: 16px; }
+  .project-story h1 { font-size: 23px; margin-top: 28px; }
+  .photo-pair, .related-grid { grid-template-columns: 1fr; }
+  .swatches { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+}
+
+/* ---- About（落ち着いた形。英語の小見出し・細い線・余白・写真はモノクロ。2026-12-19）---- */
+.about { max-width: 880px; }
+.about h1 { font-size: 13px; letter-spacing: .3em; font-weight: 500; text-transform: uppercase; margin: 56px 0 28px; }
+.about .position { font-size: 17px !important; font-weight: 400; letter-spacing: .06em; margin-bottom: 64px !important; }
+.about-sec { display: grid; grid-template-columns: 150px 1fr; gap: 24px; border-top: 1px solid var(--black); padding: 22px 0 44px; }
+.about-label { font-size: 11px; letter-spacing: .24em; font-weight: 400; margin: 0; line-height: 1.8; }
+.about-label span { display: block; color: #999; letter-spacing: .1em; margin-top: 2px; }
+.about-profile.has-portrait { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: start; }
+.about-profile img { width: 100%; filter: grayscale(1); }
+.about .profile { margin: 0; }
+.about .profile-name span { text-transform: uppercase; font-size: 11px; letter-spacing: .16em; }
+.about .profile-title { margin: 2px 0 0; }
+.about ul.career li { font-size: 13px; line-height: 2; }
+.about ul.career li span { width: 56px; color: #888; font-feature-settings: "tnum"; }
+.about ul.members { margin: 0; }
+.about table.office { max-width: none; margin: 0; font-size: 14px; }
+.about table.office th, .about table.office td { padding: 10px 12px 10px 0; border-bottom-color: #eee; }
+.about table.office th { width: 96px; color: #888; font-size: 12px; }
+ul.publications { list-style: none; margin: 0; }
+ul.publications li { font-size: 14px; padding: 6px 0; border-bottom: 1px solid #eee; }
+ul.publications a { display: flex; justify-content: space-between; gap: 12px; }
+ul.publications a span { color: #888; font-size: 12px; }
+ul.publications a:hover { opacity: .6; }
+
+@media (max-width: 640px) {
+  .about-sec { grid-template-columns: 1fr; gap: 12px; }
+  .about-profile.has-portrait { grid-template-columns: 1fr; gap: 20px; }
+}
