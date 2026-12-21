@@ -15,3 +15,6 @@ _old_2022_企画資料/
 *.pem
 *.key
 _reports/
+
+# 切り抜き選びのページ（tools/crop_picker.py が書き出す。素材名を含むので公開しない）
+_crop/
