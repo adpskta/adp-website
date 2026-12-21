@@ -642,7 +642,35 @@ with open(os.path.join(SITE, 'work', 'index.html'), 'w') as f_:
 home_texts = [t for t in content.get('home', {}).get('texts', [])
               if not t.startswith('坂田') and not t.startswith('一級建築士事務所')]
 home_files = copy_images('home', 'home')
-hero_img = f'<img class="hero-img" src="assets/img/home/{home_files[0]}" alt="anhelo de plantas">' if home_files else ''
+# トップの一番上の写真：ページを開くたびに、この一覧から1枚だけ出す（2026-12-21 裕貴）。
+# 読み込むのは出す1枚だけ（スライド・自動の切り替えはしない）。足す・引くはこの一覧だけ直せばよい。
+# (画像のパス assets/img/ から, 事例のslug（アガベは None＝下に何も出さない）, 縦の枠に切るときの位置)
+# 先頭はJavaScriptが動かないとき・検索エンジン向けに出す1枚（OG画像は OG_DEFAULT で別）
+HERO_IMAGES = [
+ ('home/01_agave01.jpg',                     None,                   'center'),
+ ('tani-house/01_sato.tei_014.jpg',          'tani-house',           'center'),
+ ('bus-stop-nagaya/01_keido-63.jpg',         'bus-stop-nagaya',      'center'),
+ ('kitakamakura/05__ADA6827.jpg',            'kitakamakura',         '20% center'),  # 横長。左の建物と庭が入る位置
+ ('kuppography-takanawa/01_250825_2008.jpg', 'kuppography-takanawa', 'center 75%'),  # PCの横長の枠で台が入る位置
+]
+_title_by_slug = {slug: t for slug, t, c in PROJECTS.values()}
+_hero_list = []
+for _img, _slug, _pos in HERO_IMAGES:
+    if _slug:
+        copy_images(next(o for o, v in PROJECTS.items() if v[0] == _slug), _slug)
+    if os.path.exists(os.path.join(SITE, 'assets', 'img', _img)):
+        _hero_list.append({'src': 'assets/img/' + _img, 'pos': _pos,
+                           'href': f'work/{_slug}.html' if _slug else '',
+                           'title': _title_by_slug.get(_slug, '') if _slug else ''})
+hero_img = ''
+if home_files and _hero_list:
+    _h0 = _hero_list[0]
+    hero_img = f'''<figure class="hero-fig"><script>
+(function(){{var L={json.dumps(_hero_list, ensure_ascii=False)};
+var h=L[Math.floor(Math.random()*L.length)],f=document.currentScript.parentNode;
+var i=document.createElement('img');i.className='hero-img';i.src=h.src;i.alt=h.title||'anhelo de plantas';i.style.objectPosition=h.pos;f.appendChild(i);
+if(h.href){{var c=document.createElement('figcaption'),a=document.createElement('a');a.href=h.href;a.textContent=h.title;c.appendChild(a);f.appendChild(c);}}}})();
+</script><noscript><img class="hero-img" src="{_h0['src']}" alt="anhelo de plantas"></noscript></figure>'''
 featured_cards = []
 _by_slug = {slug: (old, t, c) for old, (slug, t, c) in PROJECTS.items()}
 for slug in FEATURED:
