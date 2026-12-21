@@ -228,10 +228,20 @@ PHOTO_LAYOUT = {
 # 「使った素材」の欄。写真はこの建物の竣工写真から切り抜いたものだけ（メーカーやネットの画像は使わない）。
 #   photo: 元の写真の番号（押すとその写真へ飛ぶ）
 #   crop:  切り抜く範囲（元写真の幅・高さに対する割合 左, 上, 右, 下）
-# ⚠️ 素材名は裕貴の確認待ち・撮影者（ADACHI STUDIO）への切り抜きの了解待ち。
-#    SHOW_MATERIALS が False の間は、欄も切り抜き画像も書き出さない（公開リポジトリに載せないため）。
-#    プレビューで出すとき: ADP_SHOW_MATERIALS=1 python3 build.py
-SHOW_MATERIALS = os.environ.get('ADP_SHOW_MATERIALS') == '1'
+#   素材名は元の資料（最終の見積書・仕上表）に書いてある言葉どおり。推測で足さない。見つからない素材は載せない
+#   （どの資料の何ページ・何行から取ったかは、リポジトリの外の報告に残す。公開リポジトリなので見積の中身は書かない）
+# 出す・出さないは事例ごとに MATERIALS_SHOW で決める（書いていない事例は出さない）。
+# 出さない事例は、欄も切り抜き画像も書き出さない（公開リポジトリに載せないため）。
+# プレビューで全部出すとき: ADP_SHOW_MATERIALS=1 python3 build.py
+MATERIALS_PREVIEW_ALL = os.environ.get('ADP_SHOW_MATERIALS') == '1'
+MATERIALS_SHOW = {
+ 'kitakamakura': True,            # 2026-12-21 裕貴「出す」
+ 'renovation-of-new-wild': False, # タタキ。裕貴の承認待ち
+ 'sugary-hankyu': False,          # タタキ。裕貴の承認待ち
+ 'patisserie-minimal': False,     # タタキ。裕貴の承認待ち
+}
+def show_materials(slug):
+    return slug in MATERIALS and (MATERIALS_PREVIEW_ALL or MATERIALS_SHOW.get(slug, False))
 MATERIALS_LEAD = '写真は、この建物の竣工写真から切り抜いたもの。光の当たり方で色の見え方は変わります。'
 MATERIALS = {
  'kitakamakura': [
@@ -240,6 +250,24 @@ MATERIALS = {
   {'part': '床（スタジオ）', 'name': '土間コンクリート', 'finish': '金ゴテ仕上げ', 'photo': '13', 'crop': (0.3500, 0.6942, 0.6500, 0.9944)},
   {'part': '外壁', 'name': '杉板の鎧張り', 'finish': 'オイル塗装', 'photo': '04', 'crop': (0.3875, 0.5623, 0.6125, 0.7873)},
   {'part': 'キッチンの壁', 'name': 'タイル', 'finish': '', 'photo': '16', 'crop': (0.8375, 0.4124, 0.9938, 0.5689)},
+ ],
+ # 以下3件はタタキ（2026-12-21）。素材名は最終の見積書の言葉どおり
+ 'renovation-of-new-wild': [
+  {'part': '床（広間）', 'name': 'バーチブロック 300×300（望造）', 'finish': 'クリア艶消し', 'photo': '03', 'crop': (0.3000, 0.8000, 0.4600, 0.9896)},
+  {'part': '壁', 'name': 'ロシアンバーチ 耐水合板', 'finish': '', 'photo': '07', 'crop': (0.6550, 0.3200, 0.7550, 0.4385)},
+  {'part': '天井（広間）', 'name': 'ロシアンバーチ 耐水合板 t6.5', 'finish': '', 'photo': '03', 'crop': (0.3600, 0.0000, 0.4650, 0.1244)},
+  {'part': '床（個室）', 'name': 'タイルカーペット Spoken Tile Script', 'finish': '', 'photo': '07', 'crop': (0.3300, 0.7900, 0.4900, 0.9796)},
+ ],
+ 'sugary-hankyu': [
+  {'part': '壁', 'name': 'ヘイムス塗装', 'finish': '', 'photo': '05', 'crop': (0.1000, 0.2500, 0.9000, 0.6054)},
+  {'part': 'テーブルの天板', 'name': '欅 一枚板', 'finish': '', 'photo': '07', 'crop': (0.6400, 0.3000, 0.9800, 0.6400)},
+  {'part': '床', 'name': '長尺シート ML-5801（田島ルーフィング）', 'finish': '', 'photo': '03', 'crop': (0.0300, 0.8400, 0.3600, 0.9866)},
+  {'part': 'キッチンの吊り棚', 'name': 'ダイノックシート', 'finish': '', 'photo': '04', 'crop': (0.4000, 0.2250, 0.8000, 0.4027)},
+ ],
+ 'patisserie-minimal': [
+  {'part': '入口のサッシ', 'name': 'SUS サッシ＋パンチング', 'finish': '', 'photo': '06', 'crop': (0.4700, 0.3000, 0.5550, 0.4007)},
+  {'part': '壁（店内）', 'name': 'RC壁', 'finish': 'クリア塗装', 'photo': '09', 'crop': (0.1300, 0.3600, 0.2800, 0.5378)},
+  {'part': '床', 'name': '防塵クリア塗装', 'finish': '', 'photo': '07', 'crop': (0.2250, 0.8300, 0.3350, 0.9604)},
  ],
 }
 
@@ -451,7 +479,7 @@ def photo_id(num):
 
 def build_materials(slug, old_key, files):
     """MATERIALS[slug] から素材の欄をつくる。切り抜きはギャラリーと別のフォルダへ書き出す"""
-    if not SHOW_MATERIALS or slug not in MATERIALS:
+    if not show_materials(slug):
         return ''
     from PIL import Image, ImageOps
     srcdir = image_srcdir(old_key, slug)
@@ -544,8 +572,10 @@ for old_key, (slug, title, cat) in PROJECTS.items():
 <p class="backlink"><a href="index.html">← Work一覧へ戻る</a></p>
 </article>'''
     else:
+        # 素材の欄を出す事例だけ、写真に飛び先のidを付ける（ほかの事例のHTMLは変えない）
+        _ids = {photo_file(files, m['photo']): photo_id(m['photo']) for m in MATERIALS.get(slug, [])} if show_materials(slug) else {}
         gallery = '\n'.join(
-            f'<figure><img src="../assets/img/{slug}/{f}" alt="{html.escape(title)}" loading="lazy"></figure>'
+            f'<figure{f" id={chr(34)}{_ids[f]}{chr(34)}" if f in _ids else ""}><img src="../assets/img/{slug}/{f}" alt="{html.escape(title)}" loading="lazy"></figure>'
             for f in files)
         body = f'''<article class="project">
 <h1>{html.escape(title)}</h1>
@@ -553,7 +583,7 @@ for old_key, (slug, title, cat) in PROJECTS.items():
 {build_facts(slug) + chr(10) if slug in PROJECT_FACTS else ''}<div class="project-text">{PROJECT_INTROS.get(slug, "")}{paras_html}</div>
 {PROJECT_EXTRAS.get(slug, '')}
 <div class="gallery">{gallery}</div>
-{build_related(slug) + chr(10) if slug in RELATED else ''}<p class="backlink"><a href="index.html">← Work一覧へ戻る</a></p>
+{build_materials(slug, old_key, files) + chr(10) if show_materials(slug) else ''}{build_related(slug) + chr(10) if slug in RELATED else ''}<p class="backlink"><a href="index.html">← Work一覧へ戻る</a></p>
 </article>'''
     thumb = THUMBNAILS.get(slug) or (files[0] if files else '')
     og = f'/assets/img/{slug}/{thumb}' if thumb else None
