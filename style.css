@@ -261,7 +261,7 @@ figure[id] { scroll-margin-top: 24px; }
   .swatches { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
 }
 
-/* ---- About（落ち着いた形。英語の小見出し・細い線・余白・写真はモノクロ。2026-12-19）---- */
+/* ---- About（落ち着いた形。英語の小見出し・細い線・余白・写真はカラー。2026-12-21 裕貴）---- */
 .about { max-width: 880px; }
 .about h1 { font-size: 13px; letter-spacing: .3em; font-weight: 500; text-transform: uppercase; margin: 56px 0 28px; }
 .about .position { font-size: 17px !important; font-weight: 400; letter-spacing: .06em; margin-bottom: 64px !important; }
@@ -269,7 +269,7 @@ figure[id] { scroll-margin-top: 24px; }
 .about-label { font-size: 11px; letter-spacing: .24em; font-weight: 400; margin: 0; line-height: 1.8; }
 .about-label span { display: block; color: #999; letter-spacing: .1em; margin-top: 2px; }
 .about-profile.has-portrait { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: start; }
-.about-profile img { width: 100%; filter: grayscale(1); }
+.about-profile img { width: 100%; }
 .about .profile { margin: 0; }
 .about .profile-name span { text-transform: uppercase; font-size: 11px; letter-spacing: .16em; }
 .about .profile-title { margin: 2px 0 0; }
