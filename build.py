@@ -533,6 +533,7 @@ def build_facts(slug):
     return f'<p class="facts">{spans}</p>'
 
 work_cards = []
+_work_thumbs = {}  # slug → (タイトル, 一覧のサムネイル)。トップの一番上の写真にも使う
 for old_key, (slug, title, cat) in PROJECTS.items():
     files = _files_by_slug[slug]
     texts = [NEW_TEXTS[slug]] if slug in NEW_TEXTS else content.get(old_key, {}).get('texts', [])
@@ -589,6 +590,7 @@ for old_key, (slug, title, cat) in PROJECTS.items():
     og = f'/assets/img/{slug}/{thumb}' if thumb else None
     with open(os.path.join(SITE, 'work', f'{slug}.html'), 'w') as f_:
         f_.write(page(f'{title} | a.d.p', body, root='../', path=f'work/{slug}.html', og_image=og))
+    _work_thumbs[slug] = (title, thumb)
     work_cards.append((slug,
         f'<a class="card" data-cat="{cat}" href="{slug}.html"><img src="../assets/img/{slug}/{thumb}" alt="{html.escape(title)}" loading="lazy">'
         f'<span class="cat-label">{CAT_LABELS[cat]}</span><span class="title-label">{html.escape(title)}</span></a>'))
@@ -614,6 +616,7 @@ work_cards.sort(key=lambda x: (
 _fixed = [c for c in work_cards if c[0] in _rank]
 _rest  = sorted([c for c in work_cards if c[0] not in _rank],
                 key=lambda x: COMPLETION.get(x[0], '0000'), reverse=True)
+work_order_slugs = [slug for slug, _ in (_fixed + _rest)]
 work_cards = [html_ for _, html_ in (_fixed + _rest)]
 FILTERS = [('all', 'すべて')] + list(CAT_LABELS.items())
 filter_btns = ''.join(
@@ -642,26 +645,35 @@ with open(os.path.join(SITE, 'work', 'index.html'), 'w') as f_:
 home_texts = [t for t in content.get('home', {}).get('texts', [])
               if not t.startswith('坂田') and not t.startswith('一級建築士事務所')]
 home_files = copy_images('home', 'home')
-# トップの一番上の写真：ページを開くたびに、この一覧から1枚だけ出す（2026-12-21 裕貴）。
-# 読み込むのは出す1枚だけ（スライド・自動の切り替えはしない）。足す・引くはこの一覧だけ直せばよい。
-# (画像のパス assets/img/ から, 事例のslug（アガベは None＝下に何も出さない）, 縦の枠に切るときの位置)
-# 先頭はJavaScriptが動かないとき・検索エンジン向けに出す1枚（OG画像は OG_DEFAULT で別）
-HERO_IMAGES = [
- ('home/01_agave01.jpg',                     None,                   'center'),
- ('tani-house/01_sato.tei_014.jpg',          'tani-house',           'center'),
- ('bus-stop-nagaya/01_keido-63.jpg',         'bus-stop-nagaya',      'center'),
- ('kitakamakura/05__ADA6827.jpg',            'kitakamakura',         '20% center'),  # 横長。左の建物と庭が入る位置
- ('kuppography-takanawa/01_250825_2008.jpg', 'kuppography-takanawa', 'center 75%'),  # PCの横長の枠で台が入る位置
-]
-_title_by_slug = {slug: t for slug, t, c in PROJECTS.values()}
-_hero_list = []
-for _img, _slug, _pos in HERO_IMAGES:
-    if _slug:
-        copy_images(next(o for o, v in PROJECTS.items() if v[0] == _slug), _slug)
-    if os.path.exists(os.path.join(SITE, 'assets', 'img', _img)):
-        _hero_list.append({'src': 'assets/img/' + _img, 'pos': _pos,
-                           'href': f'work/{_slug}.html' if _slug else '',
-                           'title': _title_by_slug.get(_slug, '') if _slug else ''})
+# トップの一番上の写真：ページを開くたびに、アガベ＋Work一覧の全事例のサムネイルから1枚だけ出す（2026-12-21 裕貴）。
+# 読み込むのは出す1枚だけ（スライド・自動の切り替えはしない）。事例を足せば自動で増える。
+# 先頭のアガベは JavaScript が動かないとき・検索エンジン向け（OG画像は OG_DEFAULT で別）。
+# 枠はPCで横長・スマホで縦長（3:4）。主役が切れる写真は HERO_POS に位置（object-position）を書く。
+# 外す事例（slug: 理由）。戻すときはこの行を消すだけ
+HERO_EXCLUDE = {
+ # サムネイルの左右に白い余白が入っていて、PCの横長の枠で白い帯が出る（2026-12-21）
+ 'renovation-of-new-wild': '左右に白い余白',
+ 'office-in-komazawa':     '左右に白い余白（写真の幅が狭い）',
+ 'kuppography-okinawa':    '左右に白い余白',
+ 'kuppography-komazawa':   '左右に白い余白',
+ '108':                    '左右に白い余白',
+}
+# 枠に合わせて切る位置（object-position）。書かない事例は真ん中
+HERO_POS = {
+ 'sugary-hankyu':        '70% center',   # スマホで店の看板側を残す
+ 'kuppography-takanawa': 'center 75%',   # PCで台が入る位置
+ 'sugary-imaizumi':      'center 30%',   # PCで看板を残し、通行人を小さく
+ 'nkhc-landscape':       'center 85%',   # 庭と小道を主役に（建物はほかの建築家の作品）
+ 'bistro-endroll':       'center 60%',   # PCで看板が入る位置
+}
+_hero_list = [{'src': 'assets/img/home/' + home_files[0], 'pos': 'center', 'href': '', 'title': ''}] if home_files else []
+for _slug in work_order_slugs:
+    _t, _thumb = _work_thumbs[_slug]
+    if not _thumb or (_slug in HERO_EXCLUDE and not os.environ.get('ADP_HERO_ALL')):
+        continue  # ADP_HERO_ALL=1 python3 build.py で外したものも入れる（tools/hero_sheet.py の確認用・公開しない）
+    _hero_list.append({'src': f'assets/img/{_slug}/{_thumb}', 'pos': HERO_POS.get(_slug, 'center'),
+                       'href': f'work/{_slug}.html', 'title': _t,
+                       **({'out': HERO_EXCLUDE[_slug]} if _slug in HERO_EXCLUDE else {})})
 hero_img = ''
 if home_files and _hero_list:
     _h0 = _hero_list[0]
