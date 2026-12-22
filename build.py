@@ -651,27 +651,29 @@ home_files = copy_images('home', 'home')
 # 枠はPCで横長・スマホで縦長（3:4）。主役が切れる写真は HERO_POS に位置（object-position）を書く。
 # 外す事例（slug: 理由）。戻すときはこの行を消すだけ
 HERO_EXCLUDE = {
- # サムネイルの左右に白い余白が入っていて、PCの横長の枠で白い帯が出る（2026-12-21）
- 'renovation-of-new-wild': '左右に白い余白',
- 'office-in-komazawa':     '左右に白い余白（写真の幅が狭い）',
- 'kuppography-okinawa':    '左右に白い余白',
- 'kuppography-komazawa':   '左右に白い余白',
- '108':                    '左右に白い余白',
+ 'nkhc-landscape': '建物がほかの建築家の作品',
+ 'sugary-hankyu':  '裕貴が外すと決めた（2026-12-22）',
 }
-# 枠に合わせて切る位置（object-position）。書かない事例は真ん中
+# 枠に合わせて切る位置（object-position）。書かない事例は真ん中。
+# 文字1つ＝PCとスマホ同じ。(PC, スマホ) の2つ＝分ける（PCは横長の枠で上下が切れ、スマホは縦長の枠で左右が切れる）
 HERO_POS = {
- 'sugary-hankyu':        '70% center',   # スマホで店の看板側を残す
- 'kuppography-takanawa': 'center 75%',   # PCで台が入る位置
- 'sugary-imaizumi':      'center 30%',   # PCで看板を残し、通行人を小さく
- 'nkhc-landscape':       'center 85%',   # 庭と小道を主役に（建物はほかの建築家の作品）
- 'bistro-endroll':       'center 60%',   # PCで看板が入る位置
+ 'tani-house':           ('center 65%', 'center'),  # PCで少し下（2026-12-22 裕貴）
+ 'bus-stop-nagaya':      ('center 65%', 'center'),  # PCで少し下（2026-12-22 裕貴）
+ 'kuppography-takanawa': 'center 75%',              # PCで台が入る位置
+ 'sugary-imaizumi':      ('center 55%', 'center'),  # PCで少し下（2026-12-22 裕貴）
+ 'rounded-dining-table': ('center 85%', 'center'),  # PCでテーブルが写るように下（2026-12-22 裕貴）
+ 'bistro-endroll':       'center 60%',              # PCで看板が入る位置
 }
+def _hero_pos(slug):
+    v = HERO_POS.get(slug, 'center')
+    return v if isinstance(v, tuple) else (v, v)
 _hero_list = [{'src': 'assets/img/home/' + home_files[0], 'pos': 'center', 'href': '', 'title': ''}] if home_files else []
 for _slug in work_order_slugs:
     _t, _thumb = _work_thumbs[_slug]
     if not _thumb or (_slug in HERO_EXCLUDE and not os.environ.get('ADP_HERO_ALL')):
         continue  # ADP_HERO_ALL=1 python3 build.py で外したものも入れる（tools/hero_sheet.py の確認用・公開しない）
-    _hero_list.append({'src': f'assets/img/{_slug}/{_thumb}', 'pos': HERO_POS.get(_slug, 'center'),
+    _pc, _sp = _hero_pos(_slug)
+    _hero_list.append({'src': f'assets/img/{_slug}/{_thumb}', 'pos': _pc, 'pos_sp': _sp,
                        'href': f'work/{_slug}.html', 'title': _t,
                        **({'out': HERO_EXCLUDE[_slug]} if _slug in HERO_EXCLUDE else {})})
 hero_img = ''
@@ -680,7 +682,7 @@ if home_files and _hero_list:
     hero_img = f'''<figure class="hero-fig"><script>
 (function(){{var L={json.dumps(_hero_list, ensure_ascii=False)};
 var h=L[Math.floor(Math.random()*L.length)],f=document.currentScript.parentNode;
-var i=document.createElement('img');i.className='hero-img';i.src=h.src;i.alt=h.title||'anhelo de plantas';i.style.objectPosition=h.pos;f.appendChild(i);
+var i=document.createElement('img');i.className='hero-img';i.src=h.src;i.alt=h.title||'anhelo de plantas';i.style.setProperty('--pos',h.pos);i.style.setProperty('--pos-sp',h.pos_sp||h.pos);f.appendChild(i);
 if(h.href){{var c=document.createElement('figcaption'),a=document.createElement('a');a.href=h.href;a.textContent=h.title;c.appendChild(a);f.appendChild(c);}}}})();
 </script><noscript><img class="hero-img" src="{_h0['src']}" alt="anhelo de plantas"></noscript></figure>'''
 featured_cards = []

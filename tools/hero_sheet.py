@@ -25,12 +25,13 @@ def main():
         url = 'file://' + os.path.join(SITE, h['src'])
         name = html.escape(h['title'] or 'アガベ（JavaScriptが無いときもこれ）')
         pos = html.escape(h['pos'])
+        pos_sp = html.escape(h.get('pos_sp') or h['pos'])
         if h.get('out'):
             name += f'<em>外している：{html.escape(h["out"])}</em>'
-        rows.append(f'''<div class="row"><div class="lab">{n}. {name}<small>{pos}</small></div>
+        rows.append(f'''<div class="row"><div class="lab">{n}. {name}<small>PC {pos}／スマホ {pos_sp}</small></div>
 <div class="orig"><img src="{url}"></div>
 <div class="pc"><img src="{url}" style="object-position:{pos}"></div>
-<div class="sp"><img src="{url}" style="object-position:{pos}"></div></div>''')
+<div class="sp"><img src="{url}" style="object-position:{pos_sp}"></div></div>''')
     page = '''<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><style>
 body{font-family:-apple-system,sans-serif;margin:16px;background:#fff;color:#111}
 .head,.row{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
