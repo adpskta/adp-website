@@ -295,3 +295,9 @@ ul.publications a:hover { opacity: .6; }
   .about-sec { grid-template-columns: 1fr; gap: 12px; }
   .about-profile.has-portrait { grid-template-columns: 1fr; gap: 20px; }
 }
+
+/* ---- 事例ページ：文の中の小見出しと、高さをそろえる2枚並び（--c は build.py の pair-fit が書く。2026-12-30）---- */
+.project-story .project-text h2 { font-size: 16px; margin: 28px 0 12px; }
+@media (min-width: 641px) {
+  .photo-pair { grid-template-columns: var(--c, 1fr 1fr); }
+}

@@ -106,6 +106,45 @@ NEW_TEXTS = {
 竣工：2025年7月
 
 写真：ADACHI STUDIO''',
+
+ # 本文は裕貴が決めた正式版（2026-12-30）。一字も変えない。「# 」で始まる段落は小見出しになる
+ 'backyard-in-field': '''建売住宅群と隣接する、東京都23区内の住宅地にある生産緑地に建つ小屋。施主は都市部の農家として暮らしや飲食店との循環システムをつくり、畑で取れたオーガニック野菜を直売し、近隣へ提供している。さらに廃棄を収集し、自ら堆肥化して畑へ戻すという活動をしており、メディア掲載やSNSなど積極的に発信を行っている。そこで、畑・街・思想やメディアといった多面的な振る舞いをもつ小屋を計画した。
+
+# プログラムへの振る舞い
+
+まずは作付け面に影を作らないことである。作付け面積を最大に確保するため、隣家の影の中に隠れるように計画している。「隣家の軒から作付け面の端を結ぶ線」を独自の斜線制限と設定し、小屋の配置や断面形状を計画した。
+
+さらに活動の場と、静止の場がある。活動の場は道路側の半分。北に傾いた片流れ屋根に半透明のテントをかけることで、雨をしのぎながら自然光が入り、安定した明るさを確保し、直売や野菜の仕分け作業の場となる。
+
+静止の場は、もともとずっと影になる奥の場所。前述の斜線にかからないように屋根を折り、その下に農機具を収納しながら、夏場休むための場にもなる。
+
+開かれた屋根はオフグリッド化も視野に入れた振る舞いでもあり、直売やイベントを行う際に街の人々へ開いている意思表示ともなっている。長手方向平行に並ぶ壁面は、農具など物を受け止めるための壁面と、通風や採光をとるルーバー面が、機能別に振る舞いをガラリと変えている。
+
+# 境界としての振る舞い
+
+隣地側の壁面はグレーのサイディングで仕上げた。準防火地域への対応や安価であることも理由であるが、街並みに対して主張を控える振る舞いとなっている。
+
+また畑側の木ルーバー面は、畑のアイデンティティーとしても意味を持つ。小径材の反復が、同じ野菜が整然と並ぶ畑の風景に馴染みながら、木製でありながら品のよい佇まいを小屋に纏わせることで、畑の背景として凛と建つ。
+
+その反面、ルーバー面は扉を開いたとたん、耐力壁を巻き込んで屏風のように軽やかな存在となる。寄棟の厚みを持った屋根は視覚的に独立し、雨を凌ぐために屋根のみが存在しているかのような軽やかな存在となり、小屋が畑の裏方から表舞台へ参加したような印象をもつ。
+
+# 現代の分人主義的都市部の小屋
+
+隣地への控えた主張や畑側のアイデンティティーとしての主張、軽やかな振る舞い。がらんと開け放した農機具置き場、そこに差す陽の光や隣家の影、法規、直売の店舗然とした振る舞い。さまざまな局面と相対し、それぞれに分人化することで、所有者の思想を体現した小屋となる。また、その姿は相対するそれぞれの世界へ参加する、アバターのようでもある。
+
+設計：a.d.p
+
+施工：a.d.p
+
+所在地：東京都
+
+設計：2022年1月
+
+工事：2022年6月
+
+竣工：2022年11月
+
+写真：Takuya Seki''',
 }
 
 CAT_LABELS = {'house': '住宅', 'shop': '店舗', 'office': 'オフィス', 'landscape': 'ランドスケープ・小屋', 'furniture': '家具'}
@@ -206,6 +245,8 @@ PROJECT_INTROS = {
 PROJECT_FACTS = {
  'kitakamakura': [('用途', '住宅（スタジオ・仕事部屋の別棟）'), ('担当', '設計・施工'),
                   ('所在地', '神奈川県'), ('竣工', '2025年7月')],
+ 'backyard-in-field': [('用途', '畑の小屋（農具置き場・直売所）'), ('担当', '設計・施工'),
+                       ('所在地', '東京都'), ('竣工', '2022年11月')],
 }
 
 # 写真を本文の段落の間に入れる並べ方。写真はファイル名の頭の番号（'05' → 05__xxx.jpg）。
@@ -213,6 +254,7 @@ PROJECT_FACTS = {
 #   ('text', [0, 1])      本文の段落（0始まり）。ここで使わなかった段落はクレジットとして末尾に出る
 #   ('one', '13')         1枚
 #   ('pair', '06', '04')  2枚並び（スマホでは縦に並ぶ）
+#   ('pair-fit', '06', '04')  2枚並び。写真の縦横の比に合わせて列の幅を変え、切らずに高さをそろえる
 # ここに書かない写真は出ない。
 PHOTO_LAYOUT = {
  'kitakamakura': [
@@ -224,6 +266,32 @@ PHOTO_LAYOUT = {
   ('pair', '12', '01'),
   ('one', '14'),
   ('pair', '15', '16'),
+ ],
+ # 01_〜22_ は前の写真（ページには出ない。01_ は一覧とトップのサムネイルなので消さない）
+ 'backyard-in-field': [
+  ('hero', 'backyard-01'),
+  ('text', [0]),
+  ('one', 'backyard-02'),
+  ('pair-fit', 'backyard-03', 'backyard-04'),
+  ('text', [1, 2]),
+  ('pair-fit', 'backyard-05', 'backyard-06'),
+  ('one', 'backyard-07'),
+  ('text', [3]),
+  ('pair-fit', 'backyard-08', 'backyard-09'),
+  ('text', [4]),
+  ('pair-fit', 'backyard-10', 'backyard-11'),
+  ('text', [5]),
+  ('one', 'backyard-12'),
+  ('text', [6, 7]),
+  ('pair-fit', 'backyard-13', 'backyard-14'),
+  ('text', [8]),
+  ('one', 'backyard-15'),
+  ('text', [9]),
+  ('one', 'backyard-16'),
+  ('pair-fit', 'backyard-17', 'backyard-18'),
+  ('text', [10, 11]),
+  ('one', 'backyard-19'),
+  ('pair-fit', 'backyard-20', 'backyard-21'),
  ],
 }
 
@@ -276,6 +344,7 @@ MATERIALS = {
 # 末尾の「関連する事例」（見出し, [slug, ...]）。書いていない事例は出さない
 RELATED = {
  'kitakamakura': ('ほかの住まいの仕事', ['renovation-of-new-wild', 'tani-house']),
+ 'backyard-in-field': ('ほかの設計施工の仕事', ['kitakamakura', 'renovation-of-new-wild']),
 }
 
 # 事例ページへの追記ブロック（施主の声・掲載記事など。本文と写真の間に入る）
@@ -401,20 +470,22 @@ def build_portrait():
     return 'assets/img/profile/portrait.jpg', 'assets/img/profile/portrait_sq.jpg'
 
 def copy_images(old_key, new_key):
-    # 新規事例は assets_src/work/<slug>/ が優先（00_inboxから最適化して配置）
-    srcdir = os.path.join(BASE, 'assets_src', 'work', new_key)
-    if not os.path.isdir(srcdir):
-        srcdir = os.path.join(MIG, 'images_web', old_key)
-    if not os.path.isdir(srcdir):
-        srcdir = os.path.join(MIG, 'images', old_key)
+    # 今までの写真（01_migration）と assets_src/work/<slug>/（00_inboxから最適化して配置）を合わせて読む。
+    # 新規事例は後者だけ。同じ名前の写真が両方にあれば assets_src を使う
+    olddir = os.path.join(MIG, 'images_web', old_key)
+    if not os.path.isdir(olddir):
+        olddir = os.path.join(MIG, 'images', old_key)
+    srcs = {}
+    for d in (olddir, os.path.join(BASE, 'assets_src', 'work', new_key)):
+        if os.path.isdir(d):
+            srcs.update({f: os.path.join(d, f) for f in os.listdir(d)})
     dstdir = os.path.join(SITE, 'assets', 'img', new_key)
-    files = []
-    if os.path.isdir(srcdir):
+    files = sorted(srcs)
+    if files:
         os.makedirs(dstdir, exist_ok=True)
-        for f in sorted(os.listdir(srcdir)):
-            if not os.path.exists(os.path.join(dstdir, f)):
-                shutil.copy2(os.path.join(srcdir, f), os.path.join(dstdir, f))
-            files.append(f)
+    for f in files:
+        if not os.path.exists(os.path.join(dstdir, f)):
+            shutil.copy2(srcs[f], os.path.join(dstdir, f))
     return files
 
 SKIP_PARAS = {'anhelo de plantas', 'Made with Squarespace',
@@ -439,7 +510,10 @@ def paragraphs(texts, skip_exact=(), skip_prefixes=()):
             para = re.sub(r'^(Location:\s*).*?,\s*(\S+)\s*$', r'\1\2', para, flags=re.M)
             if (para and para not in SKIP_PARAS and para not in skip_exact
                     and not any(para.startswith(p) for p in skip_prefixes)):
-                out.append('<p>' + html.escape(para).replace('\n', '<br>') + '</p>')
+                if para.startswith('# '):  # 小見出し
+                    out.append('<h2>' + html.escape(para[2:]) + '</h2>')
+                else:
+                    out.append('<p>' + html.escape(para).replace('\n', '<br>') + '</p>')
     return '\n'.join(out)
 
 # ---- 生成開始 ----
@@ -560,6 +634,13 @@ for old_key, (slug, title, cat) in PROJECTS.items():
                 flow.append(f'<div class="photo-one">{fig(item[1])}</div>')
             elif kind == 'pair':
                 flow.append(f'<div class="photo-pair">{fig(item[1])}{fig(item[2])}</div>')
+            elif kind == 'pair-fit':
+                from PIL import Image
+                cols = []
+                for num in item[1:]:
+                    with Image.open(os.path.join(SITE, 'assets', 'img', slug, photo_file(files, num))) as im:
+                        cols.append(f'{im.width / im.height:.4f}fr')
+                flow.append(f'<div class="photo-pair" style="--c:{" ".join(cols)}">{fig(item[1])}{fig(item[2])}</div>')
         credits = ''.join(p for i, p in enumerate(paras) if i not in used)
         body = f'''<article class="project project-story">
 {hero}
