@@ -183,7 +183,16 @@ THUMBNAILS = {
  'renovation-of-new-wild': '04_adp_nezu_takuyaseki_4362_web_sRGB.jpg',
  'kuppography-komazawa': '03_02_interior_ume.jpg',
  'tani-house': 'tani-house-01.jpg',
+ 'sugary-hankyu': '10_20250819051.jpg',  # 縦長の正面・通行人（2026-12-30 裕貴）
 }
+
+# サムネイル（4:3の枠）で切る位置。書いていない事例は真ん中
+THUMB_POS = {
+ 'sugary-hankyu': 'center 75%',  # 看板の文字と両端の通行人が入る位置
+}
+
+def thumb_style(slug):
+    return f' style="object-position:{THUMB_POS[slug]}"' if slug in THUMB_POS else ''
 
 # 前の写真（01_migration）のうち、名前がこの頭で始まる物だけを使う事例。
 # ほかは番号だけの名前の写しが assets_src/work/<slug>/ にある（公開しない文字を含む名前を site/ に出さないため）
@@ -254,7 +263,7 @@ PROJECT_FACTS = {
                   ('所在地', '神奈川県'), ('竣工', '2025年7月')],
  'backyard-in-field': [('用途', '畑の小屋（農具置き場・直売所）'), ('担当', '設計・施工'),
                        ('所在地', '東京都'), ('竣工', '2022年11月')],
- # ここから下は 2026-12-30 の下書き。そのページの本文とクレジットに書いてあることだけ（無い項目は出さない）
+ # ここから下は 2026-12-30。そのページの本文とクレジットに書いてあることだけ（無い項目は出さない）
  'renovation-of-new-wild': [('用途', '住宅（マンションのリノベーション）'), ('担当', '設計・施工'), ('所在地', '東京都'), ('竣工', '2023年9月')],
  'tani-house': [('用途', '住宅'), ('担当', '設計'), ('所在地', '東京都'), ('竣工', '2022年4月')],
  'bus-stop-nagaya': [('用途', '長屋（新築）'), ('担当', '設計・監理'), ('所在地', '東京都'), ('竣工', '2025年12月')],
@@ -318,7 +327,7 @@ PHOTO_LAYOUT = {
   ('one', 'backyard-19'),
   ('pair-fit', 'backyard-20', 'backyard-21'),
  ],
- # ---- 2026-12-30 ここから下の19件（下書き。裕貴の確認待ち）----
+ # ---- 2026-12-30 ここから下の19件（同日、裕貴が公開OK）----
  # '事例の名前-番号' は、白い余白が焼き込まれた 番号_ の写真を、余白なしにした物（番号は同じ）。
  # 番号_ の前の写真はページには出ない。一覧とトップのサムネイルに使うものがあるので消さない
  'renovation-of-new-wild': [
@@ -385,15 +394,15 @@ PHOTO_LAYOUT = {
   ('pair-fit', '24', '20'),
  ],
  'sugary-hankyu': [
-  ('hero', '01'),
+  ('hero', '02'),
   ('text', [0]),
-  ('pair-fit', '10', '09'),
+  ('one', '01'),
   ('text', [1]),
   ('pair-fit', '07', '08'),
   ('text', [2]),
-  ('one', '02'),
   ('pair-fit', '04', '03'),
   ('text', [3]),
+  ('pair-fit', '10', '09'),
   ('pair-fit', '05', '06'),
  ],
  'renovation-for-green': [
@@ -903,7 +912,7 @@ def build_related(slug):
         t, c = _info_by_slug[s]
         fs = _files_by_slug[s]
         thumb = THUMBNAILS.get(s) or (fs[0] if fs else '')
-        cards.append(f'<a class="card" href="{s}.html"><img src="../assets/img/{s}/{thumb}" alt="{html.escape(t)}" loading="lazy">'
+        cards.append(f'<a class="card" href="{s}.html"><img src="../assets/img/{s}/{thumb}" alt="{html.escape(t)}" loading="lazy"{thumb_style(s)}>'
                      f'<span>{html.escape(t)}</span><span class="cat-label">{CAT_LABELS[c]}</span></a>')
     return f'''<section class="related">
 <h2>{html.escape(heading)}</h2>
@@ -986,7 +995,7 @@ for old_key, (slug, title, cat) in PROJECTS.items():
         f_.write(page(f'{title} | a.d.p', body, root='../', path=f'work/{slug}.html', og_image=og))
     _work_thumbs[slug] = (title, thumb)
     work_cards.append((slug,
-        f'<a class="card" data-cat="{cat}" href="{slug}.html"><img src="../assets/img/{slug}/{thumb}" alt="{html.escape(title)}" loading="lazy">'
+        f'<a class="card" data-cat="{cat}" href="{slug}.html"><img src="../assets/img/{slug}/{thumb}" alt="{html.escape(title)}" loading="lazy"{thumb_style(slug)}>'
         f'<span class="cat-label">{CAT_LABELS[cat]}</span><span class="title-label">{html.escape(title)}</span></a>'))
 
 # --- Work一覧（全件1グリッド＋カテゴリフィルタ）---
@@ -1087,7 +1096,7 @@ for slug in FEATURED:
     if fs:
         thumb = THUMBNAILS.get(slug) or fs[0]
         featured_cards.append(
-            f'<a class="card" href="work/{slug}.html"><img src="assets/img/{slug}/{thumb}" alt="{html.escape(t)}" loading="lazy"><span>{html.escape(t)}</span></a>')
+            f'<a class="card" href="work/{slug}.html"><img src="assets/img/{slug}/{thumb}" alt="{html.escape(t)}" loading="lazy"{thumb_style(slug)}><span>{html.escape(t)}</span></a>')
 home_body = f'''<section class="hero">
 <h1>anhelo de plantas</h1>
 <p class="tagline">a.d.pは、建築と内装の設計・監理を行う一級建築士事務所です。</p>
