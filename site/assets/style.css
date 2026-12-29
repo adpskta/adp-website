@@ -232,6 +232,7 @@ aside.press p:last-child { margin-bottom: 0; }
 .project-story .project-text + .project-text { margin-top: 0; }
 .photo-one, .photo-pair { margin: 32px 0; }
 .photo-one figure, .photo-pair figure { margin: 0; }
+.photo-one img, .photo-pair img { width: 100%; }
 .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .photo-one + .photo-pair, .photo-pair + .photo-one, .photo-one + .photo-one, .photo-pair + .photo-pair { margin-top: 16px; }
 .photo-one + .project-text, .photo-pair + .project-text { margin-top: 8px; }

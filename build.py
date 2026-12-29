@@ -247,6 +247,24 @@ PROJECT_FACTS = {
                   ('所在地', '神奈川県'), ('竣工', '2025年7月')],
  'backyard-in-field': [('用途', '畑の小屋（農具置き場・直売所）'), ('担当', '設計・施工'),
                        ('所在地', '東京都'), ('竣工', '2022年11月')],
+ # ここから下は 2026-12-30 の下書き。そのページの本文とクレジットに書いてあることだけ（無い項目は出さない）
+ 'renovation-of-new-wild': [('用途', '住宅（マンションのリノベーション）'), ('担当', '設計・施工'), ('所在地', '東京都'), ('竣工', '2023年9月')],
+ 'tani-house': [('用途', '住宅'), ('担当', '設計'), ('所在地', '東京都'), ('竣工', '2022年4月')],
+ 'bus-stop-nagaya': [('用途', '長屋（新築）'), ('担当', '設計・監理'), ('所在地', '東京都'), ('竣工', '2025年12月')],
+ 'sugary-hankyu': [('用途', '店舗（改修）'), ('担当', '設計・監理'), ('所在地', '大阪府'), ('竣工', '2025年8月')],
+ 'renovation-for-green': [('用途', '住宅（団地の１住戸の改装）'), ('担当', '設計'), ('所在地', '東京都'), ('竣工', '2021年9月')],
+ 'new-case-study-house': [('担当', '設計'), ('所在地', '神奈川県'), ('竣工', '2025年11月')],
+ 'kuppography-takanawa': [('用途', 'フォトスタジオ'), ('担当', '設計'), ('所在地', '東京都'), ('竣工', '2025年6月')],
+ 'sugary-imaizumi': [('用途', '店舗'), ('担当', '設計'), ('所在地', '福岡県'), ('竣工', '2025年6月')],
+ 'table-room': [('担当', '設計・施工'), ('所在地', '東京都'), ('竣工', '2023年11月')],
+ 'patisserie-minimal': [('用途', 'パティスリー'), ('担当', '設計・施工'), ('所在地', '東京都'), ('竣工', '2023年9月')],
+ 'luzesombra-hq': [('担当', '設計・施工'), ('所在地', '神奈川県')],
+ 'nkhc-landscape': [('担当', '設計'), ('所在地', '山梨県'), ('竣工', '2022年7月')],
+ 'circle-photo-studio': [('担当', '設計・施工'), ('所在地', '大阪府')],
+ 'office-in-komazawa': [('用途', 'オフィス（リノベーション）'), ('担当', '設計・施工'), ('所在地', '東京都'), ('竣工', '2021年9月')],
+ 'kuppography-okinawa': [('用途', 'フォトスタジオ・コーヒースタンド（リニューアル）'), ('担当', '設計'), ('所在地', '沖縄県'), ('竣工', '2021年8月')],
+ 'kuppography-komazawa': [('用途', 'フォトスタジオ'), ('担当', '設計'), ('所在地', '東京都'), ('竣工', '2020年6月')],
+ 'bistro-endroll': [('担当', '設計・施工'), ('所在地', '東京都')],
 }
 
 # 写真を本文の段落の間に入れる並べ方。写真はファイル名の頭の番号（'05' → 05__xxx.jpg）。
@@ -292,6 +310,288 @@ PHOTO_LAYOUT = {
   ('text', [10, 11]),
   ('one', 'backyard-19'),
   ('pair-fit', 'backyard-20', 'backyard-21'),
+ ],
+ # ---- 2026-12-30 ここから下の19件（下書き。裕貴の確認待ち）----
+ # '事例の名前-番号' は、白い余白が焼き込まれた 番号_ の写真を、余白なしにした物（番号は同じ）。
+ # 番号_ の前の写真はページには出ない。一覧とトップのサムネイルに使うものがあるので消さない
+ 'renovation-of-new-wild': [
+  ('hero', 'renovation-of-new-wild-01'),
+  ('text', [0]),
+  ('one', 'renovation-of-new-wild-03'),
+  ('pair-fit', 'renovation-of-new-wild-05', 'renovation-of-new-wild-18'),
+  ('one', 'renovation-of-new-wild-07'),
+  ('text', [1, 2]),
+  ('pair-fit', 'renovation-of-new-wild-24', 'renovation-of-new-wild-17'),
+  ('one', 'renovation-of-new-wild-11'),
+  ('pair-fit', 'renovation-of-new-wild-19', 'renovation-of-new-wild-12'),
+  ('text', [3, 4]),
+  ('one', 'renovation-of-new-wild-02'),
+  ('pair-fit', 'renovation-of-new-wild-14', 'renovation-of-new-wild-10'),
+  ('pair-fit', 'renovation-of-new-wild-08', 'renovation-of-new-wild-21'),
+  ('one', 'renovation-of-new-wild-06'),
+  ('pair-fit', 'renovation-of-new-wild-09', 'renovation-of-new-wild-13'),
+  ('pair-fit', 'renovation-of-new-wild-22', 'renovation-of-new-wild-20'),
+  ('one', 'renovation-of-new-wild-23'),
+  ('pair-fit', 'renovation-of-new-wild-16', 'renovation-of-new-wild-15'),
+  ('one', 'renovation-of-new-wild-04'),
+ ],
+ # 01_ は縦長なので、一番上は横長の 04。13_ は 01_ と同じ写真なので出さない
+ 'tani-house': [
+  ('hero', 'tani-house-04'),
+  ('text', [0]),
+  ('pair-fit', 'tani-house-02', 'tani-house-08'),
+  ('text', [1, 2]),
+  ('pair-fit', '16', '17'),
+  ('pair-fit', '19', 'tani-house-03'),
+  ('text', [3, 4]),
+  ('one', '10'),
+  ('pair-fit', 'tani-house-06', 'tani-house-05'),
+  ('one', '11'),
+  ('one', '18'),
+  ('text', [5, 6]),
+  ('pair-fit', 'tani-house-07', 'tani-house-09'),
+  ('text', [7, 8]),
+  ('pair-fit', '01', 'tani-house-14'),
+  ('text', [9, 10]),
+  ('pair-fit', 'tani-house-15', 'tani-house-12'),
+  ('text', [11, 12, 13, 14, 15, 16, 17]),
+ ],
+ # 01_ は縦長なので、一番上は横長の 23
+ 'bus-stop-nagaya': [
+  ('hero', '23'),
+  ('text', [0]),
+  ('pair-fit', '03', '05'),
+  ('text', [1]),
+  ('pair-fit', '02', '22'),
+  ('one', '06'),
+  ('text', [2]),
+  ('pair-fit', '04', '01'),
+  ('pair-fit', '17', '13'),
+  ('text', [3]),
+  ('pair-fit', '07', '08'),
+  ('one', '10'),
+  ('pair-fit', '18', '09'),
+  ('pair-fit', '15', '11'),
+  ('one', '14'),
+  ('pair-fit', '21', '12'),
+  ('pair-fit', '16', '19'),
+  ('pair-fit', '24', '20'),
+ ],
+ 'sugary-hankyu': [
+  ('hero', '01'),
+  ('text', [0]),
+  ('pair-fit', '10', '09'),
+  ('text', [1]),
+  ('pair-fit', '07', '08'),
+  ('text', [2]),
+  ('one', '02'),
+  ('pair-fit', '04', '03'),
+  ('text', [3]),
+  ('pair-fit', '05', '06'),
+ ],
+ 'renovation-for-green': [
+  ('hero', '01'),
+  ('text', [0]),
+  ('pair-fit', 'renovation-for-green-03', 'renovation-for-green-05'),
+  ('one', 'renovation-for-green-13'),
+  ('pair-fit', 'renovation-for-green-14', 'renovation-for-green-06'),
+  ('one', 'renovation-for-green-07'),
+  ('pair-fit', 'renovation-for-green-08', 'renovation-for-green-09'),
+  ('pair-fit', 'renovation-for-green-12', 'renovation-for-green-11'),
+  ('pair-fit', 'renovation-for-green-04', 'renovation-for-green-10'),
+  ('one', 'renovation-for-green-02'),
+ ],
+ 'new-case-study-house': [
+  ('hero', '01'),
+  ('one', '02'),
+  ('pair-fit', '08', '03'),
+  ('one', '05'),
+  ('pair-fit', '09', '10'),
+  ('one', '06'),
+  ('pair-fit', '12', '11'),
+  ('pair-fit', '07', '04'),
+ ],
+ # 01_ は縦長なので、一番上は横長の 02
+ 'kuppography-takanawa': [
+  ('hero', '02'),
+  ('text', [0, 1, 2]),
+  ('one', '07'),
+  ('text', [3]),
+  ('pair-fit', '11', '03'),
+  ('text', [4]),
+  ('one', '04'),
+  ('text', [5, 6]),
+  ('pair-fit', '09', '06'),
+  ('text', [7, 8]),
+  ('pair-fit', '01', '05'),
+  ('text', [9, 10, 11, 12]),
+  ('pair-fit', '08', '10'),
+ ],
+ # 01_ は縦長なので、一番上は横長の 02
+ 'sugary-imaizumi': [
+  ('hero', '02'),
+  ('text', [0]),
+  ('pair-fit', '01', '12'),
+  ('text', [1]),
+  ('one', '06'),
+  ('text', [2]),
+  ('pair-fit', '11', '18'),
+  ('one', '07'),
+  ('pair-fit', '13', '08'),
+  ('text', [3]),
+  ('one', '05'),
+  ('pair-fit', '09', '10'),
+  ('one', '04'),
+  ('text', [4]),
+  ('pair-fit', '15', '16'),
+  ('one', '03'),
+  ('pair-fit', '14', '17'),
+ ],
+ 'table-room': [
+  ('hero', '01'),
+  ('text', [0]),
+  ('pair-fit', '02', '03'),
+  ('one', '15'),
+  ('pair-fit', '04', '20'),
+  ('one', '12'),
+  ('pair-fit', '10', '19'),
+  ('pair-fit', '17', '18'),
+  ('one', '09'),
+  ('pair-fit', '07', '06'),
+  ('one', '13'),
+  ('pair-fit', '21', '22'),
+  ('one', '08'),
+  ('pair-fit', '11', '16'),
+  ('pair-fit', '05', '14'),
+ ],
+ # 01_ は 03 と同じ写真（切り取り違い）なので、一番上は 03
+ 'patisserie-minimal': [
+  ('hero', 'patisserie-minimal-03'),
+  ('text', [0, 1]),
+  ('one', 'patisserie-minimal-04'),
+  ('text', [2, 3]),
+  ('one', 'patisserie-minimal-07'),
+  ('text', [4]),
+  ('one', 'patisserie-minimal-09'),
+  ('pair-fit', 'patisserie-minimal-08', 'patisserie-minimal-11'),
+  ('text', [5, 6]),
+  ('one', 'patisserie-minimal-06'),
+  ('pair-fit', 'patisserie-minimal-13', 'patisserie-minimal-14'),
+  ('one', 'patisserie-minimal-16'),
+  ('text', [7]),
+  ('one', 'patisserie-minimal-10'),
+  ('pair-fit', 'patisserie-minimal-05', 'patisserie-minimal-12'),
+  ('pair-fit', 'patisserie-minimal-02', 'patisserie-minimal-15'),
+ ],
+ 'luzesombra-hq': [
+  ('hero', '01'),
+  ('text', [0]),
+  ('one', '02'),
+  ('pair-fit', '03', '04'),
+  ('one', '06'),
+  ('pair-fit', '10', '05'),
+  ('one', '08'),
+  ('pair-fit', '09', '07'),
+  ('one', '11'),
+ ],
+ # 01_ は縦長なので、一番上は横長の 07。08_ は 01_ と同じ写真なので出さない
+ 'nkhc-landscape': [
+  ('hero', 'nkhc-landscape-07'),
+  ('text', [0, 1]),
+  ('pair-fit', '01', 'nkhc-landscape-03'),
+  ('text', [2, 3, 4, 5]),
+  ('pair-fit', 'nkhc-landscape-04', 'nkhc-landscape-05'),
+  ('one', 'nkhc-landscape-06'),
+  ('text', [6, 7]),
+  ('one', 'nkhc-landscape-02'),
+  ('text', [8]),
+ ],
+ # 11_ は 01_ と同じ写真なので出さない
+ 'circle-photo-studio': [
+  ('hero', '01'),
+  ('one', '02'),
+  ('pair-fit', '08', '05'),
+  ('one', '03'),
+  ('pair-fit', '07', '09'),
+  ('one', '06'),
+  ('pair-fit', '10', '04'),
+  ('one', '14'),
+  ('pair-fit', '12', '13'),
+  ('pair-fit', '15', '16'),
+  ('pair-fit', '17', '18'),
+ ],
+ # 01 は縦長なので、一番上は横長の 03
+ 'office-in-komazawa': [
+  ('hero', 'office-in-komazawa-03'),
+  ('text', [0]),
+  ('pair-fit', 'office-in-komazawa-06', 'office-in-komazawa-02'),
+  ('text', [1, 2]),
+  ('one', 'office-in-komazawa-04'),
+  ('pair-fit', 'office-in-komazawa-01', 'office-in-komazawa-05'),
+  ('pair-fit', 'office-in-komazawa-08', 'office-in-komazawa-07'),
+  ('one', 'office-in-komazawa-09'),
+ ],
+ # 13_ は 01 と同じ写真なので出さない
+ 'kuppography-okinawa': [
+  ('hero', 'kuppography-okinawa-01'),
+  ('text', [0]),
+  ('one', 'kuppography-okinawa-02'),
+  ('text', [1]),
+  ('one', 'kuppography-okinawa-06'),
+  ('pair-fit', 'kuppography-okinawa-08', 'kuppography-okinawa-19'),
+  ('pair-fit', 'kuppography-okinawa-07', 'kuppography-okinawa-05'),
+  ('text', [2]),
+  ('pair-fit', 'kuppography-okinawa-04', 'kuppography-okinawa-03'),
+  ('one', 'kuppography-okinawa-15'),
+  ('pair-fit', 'kuppography-okinawa-14', 'kuppography-okinawa-09'),
+  ('one', 'kuppography-okinawa-10'),
+  ('pair-fit', 'kuppography-okinawa-12', 'kuppography-okinawa-18'),
+  ('one', 'kuppography-okinawa-20'),
+  ('pair-fit', 'kuppography-okinawa-17', 'kuppography-okinawa-16'),
+  ('one', 'kuppography-okinawa-11'),
+ ],
+ # 07_ は 01 と同じ写真なので出さない
+ 'kuppography-komazawa': [
+  ('hero', 'kuppography-komazawa-01'),
+  ('text', [0]),
+  ('one', '02'),
+  ('text', [1]),
+  ('one', 'kuppography-komazawa-06'),
+  ('text', [2]),
+  ('pair-fit', 'kuppography-komazawa-08', 'kuppography-komazawa-05'),
+  ('text', [3]),
+  ('one', 'kuppography-komazawa-04'),
+  ('text', [4]),
+  ('one', 'kuppography-komazawa-03'),
+  ('text', [5]),
+  ('one', 'kuppography-komazawa-09'),
+  ('pair-fit', 'kuppography-komazawa-12', 'kuppography-komazawa-10'),
+  ('text', [6]),
+  ('pair-fit', 'kuppography-komazawa-13', 'kuppography-komazawa-11'),
+ ],
+ # 01_ は縦長なので、一番上は横長の 02
+ 'bistro-endroll': [
+  ('hero', '02'),
+  ('pair-fit', '01', '03'),
+  ('one', '06'),
+  ('pair-fit', '04', '05'),
+  ('one', '08'),
+  ('pair-fit', '10', '09'),
+  ('one', '07'),
+ ],
+ # 01_ は縦長なので、一番上は横長の 03。05_ は 01_ と同じ写真なので出さない
+ 'rounded-dining-table': [
+  ('hero', 'rounded-dining-table-03'),
+  ('text', [0, 1]),
+  ('pair-fit', '01', 'rounded-dining-table-04'),
+  ('one', 'rounded-dining-table-02'),
+ ],
+ # 02_ は 01 と同じ写真なので出さない
+ '108': [
+  ('hero', '108-01'),
+  ('text', [0]),
+  ('one', '108-03'),
+  ('pair-fit', '108-04', '108-05'),
  ],
 }
 
@@ -534,12 +834,12 @@ if _home_files:
 portrait_wide, portrait_sq = build_portrait()
 
 # --- プロジェクトページ ---
-def image_srcdir(old_key, new_key):
-    """copy_images と同じ順で、元の写真のフォルダを返す"""
+def image_srcdir(old_key, new_key, name=None):
+    """copy_images と同じ順で、元の写真のフォルダを返す。name を渡すと、その写真があるフォルダを返す"""
     for d in (os.path.join(BASE, 'assets_src', 'work', new_key),
               os.path.join(MIG, 'images_web', old_key),
               os.path.join(MIG, 'images', old_key)):
-        if os.path.isdir(d):
+        if os.path.isdir(d) and (name is None or os.path.exists(os.path.join(d, name))):
             return d
     return None
 
@@ -558,13 +858,12 @@ def build_materials(slug, old_key, files):
     if not show_materials(slug):
         return ''
     from PIL import Image, ImageOps
-    srcdir = image_srcdir(old_key, slug)
     dstdir = os.path.join(SITE, 'assets', 'img', 'materials', slug)
     os.makedirs(dstdir, exist_ok=True)
     items = []
     for i, m in enumerate(MATERIALS[slug], 1):
         src = photo_file(files, m['photo'])
-        im = ImageOps.exif_transpose(Image.open(os.path.join(srcdir, src))).convert('RGB')
+        im = ImageOps.exif_transpose(Image.open(os.path.join(image_srcdir(old_key, slug, src), src))).convert('RGB')
         w, h = im.size
         l, t, r, b = m['crop']
         crop = im.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
@@ -617,16 +916,19 @@ for old_key, (slug, title, cat) in PROJECTS.items():
     subtitle = f'<p class="subtitle">{html.escape(SUBTITLES[slug])}</p>' if slug in SUBTITLES else ''
     if slug in PHOTO_LAYOUT:
         # 新しい形：写真を本文の段落の間に入れる
-        paras = paras_html.split('\n') if paras_html else []
+        # PROJECT_INTROS がある事例は、その段落（<p>・<h2> 1行ずつ）を頭に足して、写真を間に入れられるようにする
+        paras = [x for x in PROJECT_INTROS.get(slug, '').split('\n') if x] + (paras_html.split('\n') if paras_html else [])
         used, hero, flow = set(), '', []
+        def fid(num):  # 'tani-house-03' も 'photo-03'（素材の欄からの飛び先と同じ名前）にする
+            return photo_id(num[len(slug) + 1:] if num.startswith(slug + '-') else num)
         def fig(num):
             f = photo_file(files, num)
-            return f'<figure id="{photo_id(num)}"><img src="../assets/img/{slug}/{f}" alt="{html.escape(title)}" loading="lazy"></figure>'
+            return f'<figure id="{fid(num)}"><img src="../assets/img/{slug}/{f}" alt="{html.escape(title)}" loading="lazy"></figure>'
         for item in PHOTO_LAYOUT[slug]:
             kind = item[0]
             if kind == 'hero':
                 f = photo_file(files, item[1])
-                hero = f'<figure id="{photo_id(item[1])}" class="project-hero"><img src="../assets/img/{slug}/{f}" alt="{html.escape(title)}"></figure>'
+                hero = f'<figure id="{fid(item[1])}" class="project-hero"><img src="../assets/img/{slug}/{f}" alt="{html.escape(title)}"></figure>'
             elif kind == 'text':
                 used.update(item[1])
                 flow.append('<div class="project-text">' + ''.join(paras[i] for i in item[1]) + '</div>')
@@ -647,10 +949,10 @@ for old_key, (slug, title, cat) in PROJECTS.items():
 <h1>{html.escape(title)}</h1>
 {subtitle}
 {build_facts(slug)}
-{PROJECT_INTROS.get(slug, "")}
+
 {chr(10).join(flow)}
 {build_materials(slug, old_key, files)}
-<div class="project-text credits">{credits}</div>
+{f'<div class="project-text credits">{credits}</div>' if credits else ''}
 {PROJECT_EXTRAS.get(slug, '')}
 {build_related(slug)}
 <p class="backlink"><a href="index.html">← Work一覧へ戻る</a></p>
