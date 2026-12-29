@@ -182,6 +182,13 @@ THUMBNAILS = {
  'kuppography-okinawa': '06_KGO2021_9.jpg',
  'renovation-of-new-wild': '04_adp_nezu_takuyaseki_4362_web_sRGB.jpg',
  'kuppography-komazawa': '03_02_interior_ume.jpg',
+ 'tani-house': 'tani-house-01.jpg',
+}
+
+# 前の写真（01_migration）のうち、名前がこの頭で始まる物だけを使う事例。
+# ほかは番号だけの名前の写しが assets_src/work/<slug>/ にある（公開しない文字を含む名前を site/ に出さないため）
+OLD_PHOTO_PREFIXES = {
+ 'tani-house': ('16_', '17_', '18_', '19_'),
 }
 
 # トップのSelected Works（3件・表示順）。ここを書き換えるだけで差し替えられる
@@ -335,7 +342,7 @@ PHOTO_LAYOUT = {
   ('pair-fit', 'renovation-of-new-wild-16', 'renovation-of-new-wild-15'),
   ('one', 'renovation-of-new-wild-04'),
  ],
- # 01_ は縦長なので、一番上は横長の 04。13_ は 01_ と同じ写真なので出さない
+ # 01 は縦長なので、一番上は横長の 04
  'tani-house': [
   ('hero', 'tani-house-04'),
   ('text', [0]),
@@ -344,14 +351,14 @@ PHOTO_LAYOUT = {
   ('pair-fit', '16', '17'),
   ('pair-fit', '19', 'tani-house-03'),
   ('text', [3, 4]),
-  ('one', '10'),
+  ('one', 'tani-house-10'),
   ('pair-fit', 'tani-house-06', 'tani-house-05'),
-  ('one', '11'),
+  ('one', 'tani-house-11'),
   ('one', '18'),
   ('text', [5, 6]),
   ('pair-fit', 'tani-house-07', 'tani-house-09'),
   ('text', [7, 8]),
-  ('pair-fit', '01', 'tani-house-14'),
+  ('pair-fit', 'tani-house-01', 'tani-house-14'),
   ('text', [9, 10]),
   ('pair-fit', 'tani-house-15', 'tani-house-12'),
   ('text', [11, 12, 13, 14, 15, 16, 17]),
@@ -494,16 +501,17 @@ PHOTO_LAYOUT = {
   ('pair-fit', '09', '07'),
   ('one', '11'),
  ],
- # 01_ は縦長なので、一番上は横長の 07。08_ は 01_ と同じ写真なので出さない
+ # 01_ は縦長なので、一番上は森の中の小道の 02（07 はほかの設計者の建物が大きく写るので途中に置く。2026-12-30）。
+ # 08_ は 01_ と同じ写真なので出さない
  'nkhc-landscape': [
-  ('hero', 'nkhc-landscape-07'),
+  ('hero', 'nkhc-landscape-02'),
   ('text', [0, 1]),
   ('pair-fit', '01', 'nkhc-landscape-03'),
   ('text', [2, 3, 4, 5]),
   ('pair-fit', 'nkhc-landscape-04', 'nkhc-landscape-05'),
   ('one', 'nkhc-landscape-06'),
   ('text', [6, 7]),
-  ('one', 'nkhc-landscape-02'),
+  ('one', 'nkhc-landscape-07'),
   ('text', [8]),
  ],
  # 11_ は 01_ と同じ写真なので出さない
@@ -778,7 +786,8 @@ def copy_images(old_key, new_key):
     srcs = {}
     for d in (olddir, os.path.join(BASE, 'assets_src', 'work', new_key)):
         if os.path.isdir(d):
-            srcs.update({f: os.path.join(d, f) for f in os.listdir(d)})
+            srcs.update({f: os.path.join(d, f) for f in os.listdir(d)
+                         if d != olddir or f.startswith(OLD_PHOTO_PREFIXES.get(new_key, ''))})
     dstdir = os.path.join(SITE, 'assets', 'img', new_key)
     files = sorted(srcs)
     if files:
