@@ -626,6 +626,17 @@ MATERIALS_SHOW = {
  'renovation-of-new-wild': False, # タタキ。裕貴の承認待ち
  'sugary-hankyu': False,          # タタキ。裕貴の承認待ち
  'patisserie-minimal': False,     # タタキ。裕貴の承認待ち
+ 'tani-house': False,             # タタキ。裕貴の承認待ち
+ 'bus-stop-nagaya': False,        # タタキ。裕貴の承認待ち
+ 'new-case-study-house': False,   # タタキ。裕貴の承認待ち
+ 'kuppography-takanawa': False,   # タタキ。裕貴の承認待ち
+ 'kuppography-komazawa': False,   # タタキ。裕貴の承認待ち
+ 'kuppography-okinawa': False,    # タタキ。裕貴の承認待ち
+ 'sugary-imaizumi': False,        # タタキ。裕貴の承認待ち
+ 'renovation-for-green': False,   # タタキ。裕貴の承認待ち
+ 'backyard-in-field': False,      # タタキ。裕貴の承認待ち
+ 'luzesombra-hq': False,          # タタキ。裕貴の承認待ち
+ 'nkhc-landscape': False,         # タタキ。裕貴の承認待ち
 }
 def show_materials(slug):
     return slug in MATERIALS and (MATERIALS_PREVIEW_ALL or MATERIALS_SHOW.get(slug, False))
@@ -638,23 +649,90 @@ MATERIALS = {
   {'part': '外壁', 'name': '杉板の鎧張り', 'finish': 'オイル塗装', 'photo': '04', 'crop': (0.3875, 0.5623, 0.6125, 0.7873)},
   {'part': 'キッチンの壁', 'name': 'タイル', 'finish': '', 'photo': '16', 'crop': (0.8375, 0.4124, 0.9938, 0.5689)},
  ],
- # 以下3件はタタキ（2026-12-21）。素材名は最終の見積書の言葉どおり
+ # 以下はタタキ（2026-12-30）。素材名は元の資料か、この事例の本文にある言葉どおり
  'renovation-of-new-wild': [
-  {'part': '床（広間）', 'name': 'バーチブロック 300×300（望造）', 'finish': 'クリア艶消し', 'photo': '03', 'crop': (0.3000, 0.8000, 0.4600, 0.9896)},
-  {'part': '壁', 'name': 'ロシアンバーチ 耐水合板', 'finish': '', 'photo': '07', 'crop': (0.6550, 0.3200, 0.7550, 0.4385)},
-  {'part': '天井（広間）', 'name': 'ロシアンバーチ 耐水合板 t6.5', 'finish': '', 'photo': '03', 'crop': (0.3600, 0.0000, 0.4650, 0.1244)},
-  {'part': '床（個室）', 'name': 'タイルカーペット Spoken Tile Script', 'finish': '', 'photo': '07', 'crop': (0.3300, 0.7900, 0.4900, 0.9796)},
+  {'part': '床（広間）', 'name': 'バーチブロック 300×300（望造）', 'finish': 'クリア艶消し', 'photo': 'renovation-of-new-wild-11', 'crop': (0.6000, 0.7300, 0.9200, 0.9967)},
+  {'part': '壁', 'name': 'ロシアンバーチ 耐水合板', 'finish': '', 'photo': 'renovation-of-new-wild-20', 'crop': (0.1000, 0.0600, 0.7000, 0.3800)},
+  {'part': '天井（広間）', 'name': 'ロシアンバーチ 耐水合板 t6.5', 'finish': '', 'photo': 'renovation-of-new-wild-19', 'crop': (0.4500, 0.0900, 0.9500, 0.3567)},
+  {'part': '床（個室）', 'name': 'タイルカーペット Spoken Tile Script', 'finish': '', 'photo': 'renovation-of-new-wild-07', 'crop': (0.2200, 0.7500, 0.5000, 0.9833)},
+  {'part': '床（台所）', 'name': 'コルクタイル（サンゲツ）t4', 'finish': '', 'photo': 'renovation-of-new-wild-03', 'crop': (0.6450, 0.8650, 0.8030, 0.9967)},
  ],
  'sugary-hankyu': [
   {'part': '壁', 'name': 'ヘイムス塗装', 'finish': '', 'photo': '05', 'crop': (0.1000, 0.2500, 0.9000, 0.6054)},
-  {'part': 'テーブルの天板', 'name': '欅 一枚板', 'finish': '', 'photo': '07', 'crop': (0.6400, 0.3000, 0.9800, 0.6400)},
-  {'part': '床', 'name': '長尺シート ML-5801（田島ルーフィング）', 'finish': '', 'photo': '03', 'crop': (0.0300, 0.8400, 0.3600, 0.9866)},
-  {'part': 'キッチンの吊り棚', 'name': 'ダイノックシート', 'finish': '', 'photo': '04', 'crop': (0.4000, 0.2250, 0.8000, 0.4027)},
+  {'part': 'テーブルの天板', 'name': '欅 一枚板', 'finish': '', 'photo': '07', 'crop': (0.3600, 0.3600, 0.7000, 0.7000)},
+  {'part': '床', 'name': '長尺シート ML-5801（田島ルーフィング）', 'finish': '', 'photo': '03', 'crop': (0.0200, 0.8100, 0.4200, 0.9877)},
+  {'part': 'キッチンの吊り棚', 'name': 'ダイノックシート', 'finish': '', 'photo': '04', 'crop': (0.4500, 0.2350, 0.8300, 0.4038)},
  ],
  'patisserie-minimal': [
-  {'part': '入口のサッシ', 'name': 'SUS サッシ＋パンチング', 'finish': '', 'photo': '06', 'crop': (0.4700, 0.3000, 0.5550, 0.4007)},
-  {'part': '壁（店内）', 'name': 'RC壁', 'finish': 'クリア塗装', 'photo': '09', 'crop': (0.1300, 0.3600, 0.2800, 0.5378)},
-  {'part': '床', 'name': '防塵クリア塗装', 'finish': '', 'photo': '07', 'crop': (0.2250, 0.8300, 0.3350, 0.9604)},
+  {'part': 'ファサード', 'name': 'パンチングメタル', 'finish': '', 'photo': 'patisserie-minimal-11', 'crop': (0.3600, 0.5650, 0.7800, 0.9849)},
+  {'part': '壁（店内）', 'name': 'RC壁', 'finish': 'クリア塗装', 'photo': 'patisserie-minimal-09', 'crop': (0.0100, 0.3600, 0.2300, 0.5799)},
+  {'part': '床', 'name': '防塵クリア塗装', 'finish': '', 'photo': 'patisserie-minimal-07', 'crop': (0.1450, 0.7900, 0.3100, 0.9549)},
+  {'part': '外のベンチ', 'name': 'モザイクタイル', 'finish': '', 'photo': 'patisserie-minimal-05', 'crop': (0.4600, 0.4100, 0.6500, 0.5999)},
+ ],
+ 'tani-house': [
+  {'part': '外壁', 'name': '無塗装サイディング t14', 'finish': 'ヘイムスペイント塗装', 'photo': 'tani-house-03', 'crop': (0.0100, 0.7950, 0.2200, 0.9511)},
+  {'part': '床（リビング）', 'name': 'メープル多層', 'finish': '', 'photo': 'tani-house-06', 'crop': (0.0200, 0.7400, 0.5700, 0.9845)},
+  {'part': '床（廊下）', 'name': '桧フローリング t15 節あり', 'finish': '', 'photo': 'tani-house-12', 'crop': (0.1500, 0.7900, 0.5900, 0.9856)},
+  {'part': 'デッキ', 'name': 'レッドシダ材', 'finish': '', 'photo': 'tani-house-06', 'crop': (0.0500, 0.4300, 0.5500, 0.6523)},
+  {'part': '床（和室）', 'name': '畳', 'finish': '', 'photo': 'tani-house-11', 'crop': (0.4000, 0.7600, 0.6000, 0.9970)},
+ ],
+ 'bus-stop-nagaya': [
+  {'part': '外壁', 'name': 'モルタル下地 リシン吹付', 'finish': '', 'photo': '06', 'crop': (0.0900, 0.3800, 0.2600, 0.5499)},
+  {'part': '外壁・屋根', 'name': 'ガルバリウム鋼板 縦ハゼ葺き', 'finish': '', 'photo': '22', 'crop': (0.0000, 0.2200, 0.2600, 0.3356)},
+  {'part': '床（賃貸の住戸）', 'name': '名樹木トーン ニレ t12（EIDAI）', 'finish': '', 'photo': '11', 'crop': (0.3000, 0.6800, 0.6000, 0.9799)},
+ ],
+ 'new-case-study-house': [
+  {'part': '外壁', 'name': 'ガルバリウム鋼板 小波', 'finish': '', 'photo': '01', 'crop': (0.5500, 0.2000, 0.9500, 0.5999)},
+  {'part': '外壁（下屋）', 'name': '針葉樹合板 t9', 'finish': 'アクリルクリア つや消し', 'photo': '04', 'crop': (0.6000, 0.3500, 0.8000, 0.5499)},
+  {'part': '床', 'name': 'コルク', 'finish': '', 'photo': '12', 'crop': (0.0500, 0.7700, 0.5000, 0.9701)},
+  {'part': 'キャットウォークの床', 'name': '木材 30×40', 'finish': '', 'photo': '11', 'crop': (0.3800, 0.0200, 0.8300, 0.2201)},
+ ],
+ 'kuppography-takanawa': [
+  {'part': '床（エントランス）', 'name': 'ピンコロスライス 52PC-GK（国代耐火工業所）', 'finish': '', 'photo': '10', 'crop': (0.4700, 0.8400, 0.8100, 0.9912)},
+  {'part': '床（通り沿い）', 'name': '磁器質タイル ファインストーングレー BGC13G6（アドヴァン）', 'finish': '', 'photo': '02', 'crop': (0.7000, 0.7350, 0.8600, 0.8950)},
+  {'part': '床（スタジオ）', 'name': 'モルタル 金ゴテ仕上げ', 'finish': 'クリア塗装', 'photo': '05', 'crop': (0.5000, 0.7600, 0.7400, 0.9999)},
+ ],
+ 'kuppography-komazawa': [
+  {'part': '床（カフェ）', 'name': 'モザイクタイル', 'finish': '', 'photo': 'kuppography-komazawa-04', 'crop': (0.5800, 0.7000, 0.8400, 0.9602)},
+  {'part': '外壁（小さいスタジオ）', 'name': 'モルタル', 'finish': '', 'photo': 'kuppography-komazawa-04', 'crop': (0.7100, 0.4100, 0.8800, 0.5801)},
+  {'part': '床（オフィス）', 'name': 'フローリング', 'finish': '', 'photo': 'kuppography-komazawa-09', 'crop': (0.2200, 0.7700, 0.4400, 0.9899)},
+  {'part': '壁（小さいスタジオ）', 'name': 'ヘイムス塗装', 'finish': '', 'photo': 'kuppography-komazawa-06', 'crop': (0.0500, 0.3800, 0.3300, 0.6599)},
+ ],
+ 'kuppography-okinawa': [
+  {'part': '壁', 'name': 'ユートップ（吉野石膏）仕上げ', 'finish': 'ヘイムス塗装', 'photo': 'kuppography-okinawa-18', 'crop': (0.3300, 0.3300, 0.6000, 0.5999)},
+  {'part': '床', 'name': 'ラスティアンバーオーク（ニッシンイクス）', 'finish': '', 'photo': 'kuppography-okinawa-17', 'crop': (0.3800, 0.8380, 0.7400, 0.9980)},
+  {'part': '扉', 'name': 'タモ突板フラッシュ', 'finish': '塗装', 'photo': 'kuppography-okinawa-17', 'crop': (0.6400, 0.3600, 0.9300, 0.4889)},
+ ],
+ 'sugary-imaizumi': [
+  {'part': 'テーブルの天板', 'name': 'ビールストン 研ぎ出し', 'finish': '', 'photo': '18', 'crop': (0.4000, 0.4950, 0.8200, 0.6816)},
+  {'part': '壁・天井', 'name': 'ヘイムスペイント', 'finish': '', 'photo': '14', 'crop': (0.3000, 0.0800, 0.6500, 0.2355)},
+  {'part': 'カウンター', 'name': 'マホガニー突き板', 'finish': '', 'photo': '05', 'crop': (0.1800, 0.7350, 0.4400, 0.9939)},
+  {'part': '壁の角材', 'name': '杉 □15', 'finish': '', 'photo': '07', 'crop': (0.3500, 0.1300, 0.6300, 0.4167)},
+  {'part': '床', 'name': '既設床 研磨', 'finish': '防塵塗装', 'photo': '10', 'crop': (0.5000, 0.8200, 0.9000, 0.9977)},
+ ],
+ 'renovation-for-green': [
+  {'part': '床（リビング）', 'name': 'フローリング ウバン t15', 'finish': 'クリア塗装', 'photo': 'renovation-for-green-12', 'crop': (0.0200, 0.7350, 0.2700, 0.9849)},
+  {'part': '造作家具', 'name': 'ラワンベニヤ', 'finish': 'クリア塗装', 'photo': 'renovation-for-green-06', 'crop': (0.6300, 0.3750, 0.8900, 0.4906)},
+  {'part': '壁', 'name': 'ヘイムスペイント Sand 特注色', 'finish': '', 'photo': 'renovation-for-green-09', 'crop': (0.1100, 0.0750, 0.3700, 0.1906)},
+ ],
+ 'backyard-in-field': [
+  {'part': '壁と扉', 'name': '木ルーバー', 'finish': '', 'photo': 'backyard-15', 'crop': (0.3600, 0.2100, 0.6000, 0.4233)},
+  {'part': '屋根', 'name': '小波板金', 'finish': '', 'photo': 'backyard-18', 'crop': (0.6600, 0.1650, 0.9800, 0.3250)},
+  {'part': '屋根（道路側）', 'name': '半透明のテント', 'finish': '', 'photo': 'backyard-09', 'crop': (0.0000, 0.0300, 0.4000, 0.2433)},
+  {'part': '方杖', 'name': '米松 30×105', 'finish': '', 'photo': 'backyard-08', 'crop': (0.2000, 0.4400, 0.6500, 0.6800)},
+  {'part': '内壁', 'name': 'ラーチ合板 t9', 'finish': '', 'photo': 'backyard-11', 'crop': (0.7900, 0.3500, 0.9700, 0.5100)},
+ ],
+ 'luzesombra-hq': [
+  {'part': '床（カフェ）', 'name': 'タイル ALF-X3310・ALF-X3350（アルファヒルズ）', 'finish': '', 'photo': '10', 'crop': (0.4500, 0.1200, 0.9500, 0.6200)},
+  {'part': '天井', 'name': '垂木のルーバー', 'finish': '', 'photo': '04', 'crop': (0.3000, 0.0400, 0.6200, 0.3599)},
+  {'part': '床（一段上がった所）', 'name': 'フローリング', 'finish': '', 'photo': '04', 'crop': (0.4200, 0.6850, 0.5800, 0.8450)},
+  {'part': '床（店舗）', 'name': 'クリア塗装', 'finish': '', 'photo': '03', 'crop': (0.4200, 0.7200, 0.6200, 0.9199)},
+ ],
+ 'nkhc-landscape': [
+  {'part': '看板', 'name': 'モルタルテラゾー', 'finish': 'ガラスの断片とアクリル', 'photo': 'nkhc-landscape-04', 'crop': (0.1200, 0.7110, 0.4400, 0.8533)},
+  {'part': '照明のシェード', 'name': 'モルタルテラゾー', 'finish': 'ガラスの断片', 'photo': 'nkhc-landscape-06', 'crop': (0.4700, 0.5800, 0.7200, 0.8296)},
+  {'part': '歩道', 'name': 'WRC 2×6材', 'finish': 'クリア塗装', 'photo': 'nkhc-landscape-07', 'crop': (0.3500, 0.8100, 0.5300, 0.9899)},
+  {'part': '広場と階段', 'name': '砂利敷き', 'finish': '', 'photo': 'nkhc-landscape-07', 'crop': (0.0300, 0.7800, 0.2300, 0.9799)},
  ],
 }
 
@@ -889,7 +967,7 @@ def build_materials(slug, old_key, files):
         crop.save(os.path.join(dstdir, name), 'JPEG', quality=85, optimize=True)
         alt = f"{m['part']} {m['name']}"
         items.append(
-            f'<a href="#{photo_id(m["photo"])}"><img src="../assets/img/materials/{slug}/{name}" alt="{html.escape(alt)}" loading="lazy">'
+            f'<a href="#{photo_id(m["photo"].removeprefix(slug + "-"))}"><img src="../assets/img/materials/{slug}/{name}" alt="{html.escape(alt)}" loading="lazy">'
             f'<span class="part">{html.escape(m["part"])}</span><span class="name">{html.escape(m["name"])}</span>'
             + (f'<span class="finish">{html.escape(m["finish"])}</span>' if m.get('finish') else '')
             + '</a>')
