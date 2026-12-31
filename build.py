@@ -650,20 +650,20 @@ PHOTO_LAYOUT = {
 MATERIALS_PREVIEW_ALL = os.environ.get('ADP_SHOW_MATERIALS') == '1'
 MATERIALS_SHOW = {
  'kitakamakura': True,            # 2026-12-21 裕貴「出す」
- 'renovation-of-new-wild': False, # タタキ。裕貴の承認待ち
- 'sugary-hankyu': False,          # タタキ。裕貴の承認待ち
- 'patisserie-minimal': False,     # タタキ。裕貴の承認待ち
- 'tani-house': False,             # タタキ。裕貴の承認待ち
- 'bus-stop-nagaya': False,        # タタキ。裕貴の承認待ち
- 'new-case-study-house': False,   # タタキ。裕貴の承認待ち
- 'kuppography-takanawa': False,   # タタキ。裕貴の承認待ち
- 'kuppography-komazawa': False,   # タタキ。裕貴の承認待ち
- 'kuppography-okinawa': False,    # タタキ。裕貴の承認待ち
- 'sugary-imaizumi': False,        # タタキ。裕貴の承認待ち
- 'renovation-for-green': False,   # タタキ。裕貴の承認待ち
- 'backyard-in-field': False,      # タタキ。裕貴の承認待ち
- 'luzesombra-hq': False,          # タタキ。裕貴の承認待ち
- 'nkhc-landscape': False,         # タタキ。裕貴の承認待ち
+ 'renovation-of-new-wild': True,  # 2027-01-01 裕貴「公開OK」
+ 'sugary-hankyu': True,           # 2027-01-01 裕貴「公開OK」
+ 'patisserie-minimal': True,      # 2027-01-01 裕貴「公開OK」
+ 'tani-house': True,              # 2027-01-01 裕貴「公開OK」
+ 'bus-stop-nagaya': True,         # 2027-01-01 裕貴「公開OK」
+ 'new-case-study-house': True,    # 2027-01-01 裕貴「公開OK」
+ 'kuppography-takanawa': True,    # 2027-01-01 裕貴「公開OK」
+ 'kuppography-komazawa': True,    # 2027-01-01 裕貴「公開OK」
+ 'kuppography-okinawa': True,     # 2027-01-01 裕貴「公開OK」
+ 'sugary-imaizumi': True,         # 2027-01-01 裕貴「公開OK」
+ 'renovation-for-green': True,    # 2027-01-01 裕貴「公開OK」
+ 'backyard-in-field': True,       # 2027-01-01 裕貴「公開OK」
+ 'luzesombra-hq': True,           # 2027-01-01 裕貴「公開OK」
+ 'nkhc-landscape': True,          # 2027-01-01 裕貴「公開OK」
 }
 def show_materials(slug):
     return slug in MATERIALS and (MATERIALS_PREVIEW_ALL or MATERIALS_SHOW.get(slug, False))
@@ -671,6 +671,7 @@ MATERIALS_LEAD = '写真は、この建物の竣工写真から切り抜いた�
 # 竣工写真でない写真が混ざる事例だけ、欄の頭の文を差し替える
 MATERIALS_LEADS = {
  'luzesombra-hq': '写真は、この建物で撮った写真から切り抜いたもの。光の当たり方で色の見え方は変わります。',
+ 'kuppography-takanawa': '写真は、この建物で撮った写真から切り抜いたもの。光の当たり方で色の見え方は変わります。',
 }
 MATERIALS = {
  'kitakamakura': [
@@ -680,7 +681,7 @@ MATERIALS = {
   {'part': '外壁', 'name': '杉板の鎧張り', 'finish': 'オイル塗装', 'photo': '04', 'crop': (0.3875, 0.5623, 0.6125, 0.7873)},
   {'part': 'キッチンの壁', 'name': 'タイル', 'finish': '', 'photo': '16', 'crop': (0.8375, 0.4124, 0.9938, 0.5689)},
  ],
- # 以下はタタキ（2026-12-30）。素材名は元の資料・この事例の本文・裕貴の言葉どおり
+ # 以下は2027-01-01に公開。素材名は元の資料・この事例の本文・裕貴の言葉どおり
  'renovation-of-new-wild': [
   {'part': '床（広間）', 'name': 'バーチパーケットフローリング 300×300（望造）', 'finish': 'クリア艶消し', 'photo': 'renovation-of-new-wild-11', 'crop': (0.6000, 0.7300, 0.9200, 0.9967)},
   {'part': '壁', 'name': 'ロシアンバーチ 耐水合板', 'finish': '', 'photo': 'renovation-of-new-wild-20', 'crop': (0.1000, 0.0600, 0.7000, 0.3800)},
@@ -722,7 +723,7 @@ MATERIALS = {
   {'part': '床（エントランス）', 'name': 'ピンコロスライス 52PC-GK（国代耐火工業所）', 'finish': '', 'photo': '10', 'crop': (0.4700, 0.8400, 0.8100, 0.9912)},
   {'part': '床（通り沿い）', 'name': '磁器質タイル ファインストーングレー BGC13G6（アドヴァン）', 'finish': '', 'photo': '02', 'crop': (0.7000, 0.7350, 0.8600, 0.8950)},
   {'part': '床（スタジオ）', 'name': 'モルタル 金ゴテ仕上げ', 'finish': 'クリア塗装', 'photo': '05', 'crop': (0.5000, 0.7600, 0.7400, 0.9999)},
-  {'part': '床（窓際の通路）', 'name': 'モルタル金ゴテ押さえ', 'finish': '研磨', 'photo': '11', 'crop': (0.3250, 0.8200, 0.5650, 0.9267)},
+  {'part': '床（窓際の通路）', 'name': 'モルタル金ゴテ押さえ', 'finish': '研磨', 'photo': '11', 'file': 'floor-passage.jpg', 'credit': 'a.d.p', 'credit_label': '通路の床'},
   {'part': '壁（撮影スペース）', 'name': 'ヘイムスペイント', 'finish': '', 'photo': '04', 'crop': (0.5000, 0.4200, 0.9200, 0.8399)},
   {'part': 'サイン', 'name': 'ステンレス切り文字', 'finish': '', 'photo': '02', 'crop': (0.1700, 0.3600, 0.3900, 0.5799)},
  ],
@@ -734,7 +735,7 @@ MATERIALS = {
  ],
  'kuppography-okinawa': [
   {'part': '壁', 'name': 'オリジナル特殊塗装', 'finish': '', 'photo': 'kuppography-okinawa-18', 'crop': (0.3300, 0.3300, 0.6000, 0.5999)},
-  {'part': '壁（白い部屋）', 'name': 'オリジナル特殊塗装', 'finish': '', 'photo': 'kuppography-okinawa-18', 'crop': (0.6400, 0.5800, 0.9800, 0.9199)},
+  {'part': '壁・床（白い部屋）', 'name': 'オリジナル特殊塗装', 'finish': '', 'photo': 'kuppography-okinawa-01', 'file': 'white-room.jpg'},
   {'part': '床', 'name': 'ラスティアンバーオーク（ニッシンイクス）', 'finish': '', 'photo': 'kuppography-okinawa-17', 'crop': (0.3800, 0.8380, 0.7400, 0.9980)},
   {'part': '扉', 'name': 'タモ突板フラッシュ', 'finish': 'ルビオモノコート仕上げ', 'photo': 'kuppography-okinawa-17', 'crop': (0.6400, 0.3600, 0.9300, 0.4889)},
   {'part': '丸いソファ', 'name': 'ファブリック張り', 'finish': '', 'photo': 'kuppography-okinawa-09', 'crop': (0.4200, 0.7750, 0.8600, 0.9702)},
@@ -1020,7 +1021,7 @@ def build_materials(slug, old_key, files):
 
 def material_credits(slug, credits):
     """撮った人が違う素材の絵があれば、クレジットの「写真：」の次に1行ずつ足す（素材の欄を出すときだけ）"""
-    lines = ''.join(f'<p>写真（{html.escape(m["name"])}の切り抜き）：{html.escape(m["credit"])}</p>'
+    lines = ''.join(f'<p>写真（{html.escape(m.get("credit_label", m["name"]))}の切り抜き）：{html.escape(m["credit"])}</p>'
                     for m in MATERIALS.get(slug, []) if m.get('credit')) if show_materials(slug) else ''
     if not lines:
         return credits
