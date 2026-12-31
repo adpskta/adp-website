@@ -640,6 +640,8 @@ PHOTO_LAYOUT = {
 # 「使った素材」の欄。写真はこの建物の竣工写真から切り抜いたものだけ（メーカーやネットの画像は使わない）。
 #   photo: 元の写真の番号（押すとその写真へ飛ぶ）
 #   crop:  切り抜く範囲（元写真の幅・高さに対する割合 左, 上, 右, 下）
+#   file:  （あるときだけ）切り抜き済みの絵。assets_src/materials/<slug>/ に置いた物をそのまま使う（crop は書かない）
+#   credit:（あるときだけ）その絵だけ撮った人が違うときの名前。絵の下と、ページのクレジットの「写真」の次に出る
 #   素材名は元の資料（最終の見積書・仕上表）に書いてある言葉どおり。推測で足さない。見つからない素材は載せない
 #   （どの資料の何ページ・何行から取ったかは、リポジトリの外の報告に残す。公開リポジトリなので見積の中身は書かない）
 # 出す・出さないは事例ごとに MATERIALS_SHOW で決める（書いていない事例は出さない）。
@@ -666,6 +668,10 @@ MATERIALS_SHOW = {
 def show_materials(slug):
     return slug in MATERIALS and (MATERIALS_PREVIEW_ALL or MATERIALS_SHOW.get(slug, False))
 MATERIALS_LEAD = '写真は、この建物の竣工写真から切り抜いたもの。光の当たり方で色の見え方は変わります。'
+# 竣工写真でない写真が混ざる事例だけ、欄の頭の文を差し替える
+MATERIALS_LEADS = {
+ 'luzesombra-hq': '写真は、この建物で撮った写真から切り抜いたもの。光の当たり方で色の見え方は変わります。',
+}
 MATERIALS = {
  'kitakamakura': [
   {'part': '床（住まい）', 'name': '屋久島地杉フロア 節あり', 'finish': 'オイル塗装', 'photo': '14', 'crop': (0.7188, 0.7310, 0.9813, 0.9934)},
@@ -701,6 +707,7 @@ MATERIALS = {
   {'part': '床（和室）', 'name': '畳', 'finish': '', 'photo': 'tani-house-11', 'crop': (0.4000, 0.7600, 0.6000, 0.9970)},
  ],
  'bus-stop-nagaya': [
+  {'part': '外壁（ベージュの面）', 'name': 'キクスイ グラストウォール', 'finish': '菊水化学工業', 'photo': '04', 'crop': (0.7070, 0.2550, 0.9450, 0.3608)},
   {'part': '外壁・屋根', 'name': 'ガルバリウム鋼板 縦ハゼ葺き', 'finish': '', 'photo': '22', 'crop': (0.0000, 0.2200, 0.2600, 0.3356)},
   {'part': '床（賃貸の住戸）', 'name': '名樹木トーン ニレ t12（EIDAI）', 'finish': '', 'photo': '11', 'crop': (0.3000, 0.6800, 0.6000, 0.9799)},
  ],
@@ -753,6 +760,7 @@ MATERIALS = {
  ],
  'luzesombra-hq': [
   {'part': '床（カフェ）', 'name': '割りタイルのモザイク張り', 'finish': '', 'photo': '10', 'crop': (0.4500, 0.1200, 0.9500, 0.6200)},
+  {'part': 'カフェカウンターの天板', 'name': 'テラゾー', 'finish': '', 'photo': '06', 'file': 'counter-terrazzo.jpg', 'credit': 'a.d.p'},
   {'part': '天井', 'name': '垂木のルーバー', 'finish': '', 'photo': '04', 'crop': (0.3000, 0.0400, 0.6200, 0.3599)},
   {'part': '床（一段上がった所）', 'name': 'オークフローリング', 'finish': '', 'photo': '04', 'crop': (0.4200, 0.6850, 0.5800, 0.8450)},
   {'part': '床（店舗）', 'name': 'クリア塗装', 'finish': '', 'photo': '03', 'crop': (0.4200, 0.7200, 0.6200, 0.9199)},
@@ -987,24 +995,38 @@ def build_materials(slug, old_key, files):
     os.makedirs(dstdir, exist_ok=True)
     items = []
     for i, m in enumerate(MATERIALS[slug], 1):
-        src = photo_file(files, m['photo'])
-        im = ImageOps.exif_transpose(Image.open(os.path.join(image_srcdir(old_key, slug, src), src))).convert('RGB')
-        w, h = im.size
-        l, t, r, b = m['crop']
-        crop = im.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
         name = f'{i:02d}.jpg'
-        crop.save(os.path.join(dstdir, name), 'JPEG', quality=85, optimize=True)
+        if m.get('file'):  # 切り抜き済みの絵は、そのまま写す
+            shutil.copy2(os.path.join(BASE, 'assets_src', 'materials', slug, m['file']), os.path.join(dstdir, name))
+        else:
+            src = photo_file(files, m['photo'])
+            im = ImageOps.exif_transpose(Image.open(os.path.join(image_srcdir(old_key, slug, src), src))).convert('RGB')
+            w, h = im.size
+            l, t, r, b = m['crop']
+            crop = im.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
+            crop.save(os.path.join(dstdir, name), 'JPEG', quality=85, optimize=True)
         alt = f"{m['part']} {m['name']}"
         items.append(
             f'<a href="#{photo_id(m["photo"].removeprefix(slug + "-"))}"><img src="../assets/img/materials/{slug}/{name}" alt="{html.escape(alt)}" loading="lazy">'
             f'<span class="part">{html.escape(m["part"])}</span><span class="name">{html.escape(m["name"])}</span>'
             + (f'<span class="finish">{html.escape(m["finish"])}</span>' if m.get('finish') else '')
+            + (f'<span class="finish">写真：{html.escape(m["credit"])}</span>' if m.get('credit') else '')
             + '</a>')
     return f'''<section class="materials">
 <h2>使った素材</h2>
-<p class="materials-lead">{html.escape(MATERIALS_LEAD)}</p>
+<p class="materials-lead">{html.escape(MATERIALS_LEADS.get(slug, MATERIALS_LEAD))}</p>
 <div class="swatches">{''.join(items)}</div>
 </section>'''
+
+def material_credits(slug, credits):
+    """撮った人が違う素材の絵があれば、クレジットの「写真：」の次に1行ずつ足す（素材の欄を出すときだけ）"""
+    lines = ''.join(f'<p>写真（{html.escape(m["name"])}の切り抜き）：{html.escape(m["credit"])}</p>'
+                    for m in MATERIALS.get(slug, []) if m.get('credit')) if show_materials(slug) else ''
+    if not lines:
+        return credits
+    ends = [x.end() for x in re.finditer(r'<p>写真[：:].*?</p>', credits)]
+    at = ends[-1] if ends else len(credits)
+    return credits[:at] + lines + credits[at:]
 
 # 関連する事例のサムネイル用に、先に全事例の写真をそろえる
 _files_by_slug = {slug: copy_images(old_key, slug) for old_key, (slug, _t, _c) in PROJECTS.items()}
@@ -1068,7 +1090,7 @@ for old_key, (slug, title, cat) in PROJECTS.items():
                     with Image.open(os.path.join(SITE, 'assets', 'img', slug, photo_file(files, num))) as im:
                         cols.append(f'{im.width / im.height:.4f}fr')
                 flow.append(f'<div class="photo-pair" style="--c:{" ".join(cols)}">{fig(item[1])}{fig(item[2])}</div>')
-        credits = ''.join(p for i, p in enumerate(paras) if i not in used)
+        credits = material_credits(slug, ''.join(p for i, p in enumerate(paras) if i not in used))
         body = f'''<article class="project project-story">
 {hero}
 <h1>{html.escape(title)}</h1>
@@ -1091,7 +1113,7 @@ for old_key, (slug, title, cat) in PROJECTS.items():
         body = f'''<article class="project">
 <h1>{html.escape(title)}</h1>
 {subtitle}
-{build_facts(slug) + chr(10) if slug in PROJECT_FACTS else ''}<div class="project-text">{PROJECT_INTROS.get(slug, "")}{paras_html}</div>
+{build_facts(slug) + chr(10) if slug in PROJECT_FACTS else ''}<div class="project-text">{PROJECT_INTROS.get(slug, "")}{material_credits(slug, paras_html)}</div>
 {PROJECT_EXTRAS.get(slug, '')}
 <div class="gallery">{gallery}</div>
 {build_materials(slug, old_key, files) + chr(10) if show_materials(slug) else ''}{build_related(slug) + chr(10) if slug in RELATED else ''}<p class="backlink"><a href="index.html">← Work一覧へ戻る</a></p>
