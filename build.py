@@ -107,6 +107,29 @@ NEW_TEXTS = {
 
 写真：ADACHI STUDIO''',
 
+ # 本文は裕貴が決めた文（2026-12-31）。一字も変えない
+ 'renovation-for-green': '''東京都板橋区にある築40年を超えた団地の１住戸の改装
+
+40年以上経つ団地の中庭は緑が茂り、心地よい木漏れ日が溢れる。そんな中庭を存分に味わうため、個室の壁位置を調整し、反射面を有する家具を適切な位置に配置する。それにより、家の中で緑を視認することが可能な場所を少しずつ増やした。
+
+また、壁仕上げをラワン着色のブラウンと骨材混じりのピンクで仕上げたうえで、地上階の暗さを逆手に取り、あえて良い暗さとすることで、窓のさきの植物をいっそう鮮やかに眺めることができる。
+
+設備や家具の要所にオーバル型のデザインを取り入れることで、内装のデザインにも柔らかなアクセントを設けながらも、洗練された趣のある空間を演出している。
+
+設計：a.d.p
+
+施工：楽工隊
+
+Pelt Sign （ダイニングテーブル制作）
+
+所在地：東京都
+
+設計：2021年5月
+
+工事：2021年7月
+
+竣工：2021年9月''',
+
  # 本文は裕貴が決めた正式版（2026-12-30）。一字も変えない。「# 」で始まる段落は小見出しになる
  'backyard-in-field': '''建売住宅群と隣接する、東京都23区内の住宅地にある生産緑地に建つ小屋。施主は都市部の農家として暮らしや飲食店との循環システムをつくり、畑で取れたオーガニック野菜を直売し、近隣へ提供している。さらに廃棄を収集し、自ら堆肥化して畑へ戻すという活動をしており、メディア掲載やSNSなど積極的に発信を行っている。そこで、畑・街・思想やメディアといった多面的な振る舞いをもつ小屋を計画した。
 
@@ -407,15 +430,17 @@ PHOTO_LAYOUT = {
  ],
  'renovation-for-green': [
   ('hero', '01'),
-  ('text', [0]),
-  ('pair-fit', 'renovation-for-green-03', 'renovation-for-green-05'),
-  ('one', 'renovation-for-green-13'),
-  ('pair-fit', 'renovation-for-green-14', 'renovation-for-green-06'),
-  ('one', 'renovation-for-green-07'),
-  ('pair-fit', 'renovation-for-green-08', 'renovation-for-green-09'),
-  ('pair-fit', 'renovation-for-green-12', 'renovation-for-green-11'),
-  ('pair-fit', 'renovation-for-green-04', 'renovation-for-green-10'),
+  ('text', [0, 1]),
   ('one', 'renovation-for-green-02'),
+  ('pair-fit', 'renovation-for-green-03', 'renovation-for-green-04'),
+  ('text', [2]),
+  ('pair-fit', 'renovation-for-green-14', 'renovation-for-green-10'),
+  ('pair-fit', 'renovation-for-green-05', 'renovation-for-green-06'),
+  ('one', 'renovation-for-green-07'),
+  ('text', [3]),
+  ('pair-fit', 'renovation-for-green-09', 'renovation-for-green-08'),
+  ('one', 'renovation-for-green-13'),
+  ('pair-fit', 'renovation-for-green-12', 'renovation-for-green-11'),
  ],
  'new-case-study-house': [
   ('hero', '01'),
